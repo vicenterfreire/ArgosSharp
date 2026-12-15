@@ -67,7 +67,13 @@ decisions must not depend on a concrete broker, real-time transport, database, o
 adapter. Infrastructure must remain substitutable behind inward-facing contracts.
 
 The detailed baseline and known boundary leaks are maintained in
-[`docs/architecture/architecture.md`](../docs/architecture/architecture.md).
+A documentação factual atual está distribuída em:
+- [`docs/README.md`](../README.md) (mapa)
+- [`docs/CODE_INDEX.md`](../CODE_INDEX.md) (índice de código)
+- [`docs/CONTEXT.md`](../CONTEXT.md) (estado atual)
+- [`docs/diagrams/`](../diagrams/) (diagramas)
+
+O baseline factual é:
 
 ## 3. Simplicity and design
 

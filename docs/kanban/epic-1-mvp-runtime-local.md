@@ -13,8 +13,8 @@
 | Prioridade | Alta — destrava as demais fatias |
 | Criado em | 2026-12-11 |
 | Repositório | `vicenterfreire/ArgosSharp` |
-| Spec base | [`001-job-execution-separation`](../../specs/features/001-job-execution-separation/spec.md) |
-| ADR relacionado | [`ADR-001-Sources-To-Types`](../ADR-001-Sources-To-Types.md) |
+| Spec base | [`001-job-execution-separation`](../specs/features/001-job-execution-separation/spec.md) |
+| Decisão relacionada | [`001-sources-por-tipo-de-job`](../decisions/001-sources-por-tipo-de-job.md) |
 | Issue | #8 |
 
 ## Goal
@@ -243,7 +243,7 @@ inválidas de entrarem no sistema.
   tardia.
 - **FACT:** os scrapers registrados hoje são `caraguatatuba`, `sao_sebastiao`,
   `ubatuba` (`NewsArticles`) e `indeed` (`JobPostings`).
-- **FACT:** `ADR-001-Sources-To-Types` determina que `JobType` define quais
+- **FATO:** a decisão [`001-sources-por-tipo-de-job`](../decisions/001-sources-por-tipo-de-job.md) determina que `JobType` define quais
   `Sources` são válidas e que a validação deve ocorrer no backend.
 - **DECISION:** D2 (nome com `trim`, não vazio, não único), D3 (validar sources
   contra scrapers registrados), D4 (MVP só `NewsArticles`).

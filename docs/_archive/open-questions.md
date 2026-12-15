@@ -8,9 +8,9 @@ implementação.
 
 Referências:
 
-- [arquitetura atual](architecture.md);
+- arquitetura atual (documento removido/substituído por `docs/CODE_INDEX.md` + `docs/CONTEXT.md`);
 - [modelo de domínio observado](../domain/domain-model.md);
-- [constituição do projeto](../../specs/constitution.md);
+- [constituição do projeto](../specs/constitution.md);
 - [feature spec da separação Job/JobExecution](../../specs/features/001-job-execution-separation/spec.md).
 
 ## Como usar
