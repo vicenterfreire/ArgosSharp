@@ -23,7 +23,12 @@ namespace ArgosSharp.Domain.Entity
         /// <summary>
         /// Represents the Parameters of an execution (inherit from <see cref="Job"/>
         /// </summary>
-        public JobParameters Parameters { get; init; }
+        public JobParameters Parameters { get; init; } = null!;
+        
+        /// <summary>
+        /// Represents the UTC date/time when the execution was created.
+        /// </summary>
+        public DateTime CreatedAt { get; init; }
         
         /// <summary>
         /// Represents the date/time that the execution was queued
@@ -59,6 +64,7 @@ namespace ArgosSharp.Domain.Entity
             JobId = jobId;
             JobStatus = jobStatus;
             Parameters = parameters;
+            CreatedAt =  DateTime.UtcNow;
         }
 
         public void Enqueued()

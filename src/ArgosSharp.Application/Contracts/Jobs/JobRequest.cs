@@ -1,13 +1,12 @@
 ﻿using ArgosSharp.Domain.Enums;
-using ArgosSharp.Domain.ValueObjects;
 
 namespace ArgosSharp.Application.Contracts.Jobs
 {
-    public sealed record CreateJobRequest
+    public sealed class JobRequest
     {
-        public string Name { get; set; }
+        public string Name { get; set; } = null!;
         public JobType JobType { get; set; }
-        public JobParameters Parameters { get; set; }
+        public JobParametersDto Parameters { get; set; } = null!;
         public JobPriority Priority { get; set; }
         public bool Enabled { get; set; } = true;
     }

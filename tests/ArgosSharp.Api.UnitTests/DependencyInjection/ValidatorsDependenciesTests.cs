@@ -1,9 +1,9 @@
-using ArgosSharp.Api.DependeciesInjection;
+using ArgosSharp.Api.DependencyInjection;
 using ArgosSharp.Api.Validators;
 using FluentAssertions;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace ArgosSharp.Api.UnitTests.DependeciesInjection
+namespace ArgosSharp.Api.UnitTests.DependencyInjection
 {
     [TestFixture]
     public class ValidatorsDependenciesTests

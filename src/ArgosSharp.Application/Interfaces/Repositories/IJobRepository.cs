@@ -12,9 +12,9 @@ namespace ArgosSharp.Application.Interfaces.Repositories
         Task AddAsync(Job job);
 
         /// <summary>
-        /// Retrieves a job from the repository by its job hash.
+        /// Retrieves a job from the repository by its identifier.
         /// </summary>
-        /// <param name="jobHash">The unique hash identifier of the job to retrieve.</param>
+        /// <param name="id">Identifier of the job to retrieve.</param>
         /// <returns>A task that returns the job if found, or null if not found.</returns>
         Task<Job?> GetAsync(int id);
 

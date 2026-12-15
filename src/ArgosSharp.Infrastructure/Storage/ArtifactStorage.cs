@@ -15,7 +15,7 @@ namespace ArgosSharp.Infrastructure.Storage
             var exists = await minioClient.BucketExistsAsync(new BucketExistsArgs().WithBucket(_bucket), cancellation);
 
             if (!exists)
-                await minioClient.BucketExistsAsync(new BucketExistsArgs().WithBucket(_bucket), cancellation);
+                await minioClient.MakeBucketAsync(new MakeBucketArgs().WithBucket(_bucket), cancellation);
 
             var putObjectArgs = new PutObjectArgs()
                 .WithBucket(_bucket)

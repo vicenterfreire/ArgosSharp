@@ -6,14 +6,12 @@ namespace ArgosSharp.Application.UseCase.Jobs.CreateJob
     public interface ICreateJobUseCase
     {
         /// <summary>
-        /// Creates a new job for the given search term and sites with the specified depth,
-        /// persists it using the job unit of work, enqueues it for processing, updates
-        /// its status to Enqueued and returns the created job.
+        /// Creates and persists a new <see cref="Job"/> from the supplied request.
+        /// Domain invariants are enforced while the job is created; the use case does
+        /// not enqueue or process the job.
         /// </summary>
-        /// <param name="term">Search term for the job.</param>
-        /// <param name="sites">List of site identifiers to scrape.</param>
-        /// <param name="depth">Scraping depth to use for the job.</param>
+        /// <param name="jobRequest">The job definition to create.</param>
         /// <returns>The created and persisted <see cref="Job"/> instance.</returns>
-        Task<Job> CreateJob(CreateJobRequest createJobRequest);
+        Task<Job> CreateJob(JobRequest jobRequest);
     }
 }

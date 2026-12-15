@@ -2,7 +2,7 @@ using FluentValidation;
 
 using ArgosSharp.Api.Validators;
 
-namespace ArgosSharp.Api.DependeciesInjection
+namespace ArgosSharp.Api.DependencyInjection
 {
     internal static class ValidatorsDependencies
     {

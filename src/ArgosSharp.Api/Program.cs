@@ -1,5 +1,4 @@
-using ArgosSharp.Api.DependeciesInjection;
-using ArgosSharp.Api.Middlewares;
+using ArgosSharp.Api.DependencyInjection;
 using ArgosSharp.Application;
 using ArgosSharp.Domain;
 using ArgosSharp.Infrastructure;
@@ -7,7 +6,7 @@ using ArgosSharp.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 using System.Text.Json.Serialization;
 
-DotNetEnv.Env.Load();
+DotNetEnv.Env.Load(options: DotNetEnv.LoadOptions.TraversePath());
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -29,11 +28,11 @@ builder.Services.AddCors(options => options.AddPolicy("Frontend", policy =>
 #region [Dependecies Injection]
 
 builder.Services.AddHttpClient();
-builder.Services.AddMiddlewareDependencies();
 builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddApplication();
+builder.Services.AddMappingsDependencies();
 builder.Services.AddDomain();
-//builder.Services.AddValidators();
+builder.Services.AddValidators();
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
@@ -42,12 +41,6 @@ builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
 
-// Migrate
-using (var scope = app.Services.CreateScope())
-{
-    var dbContext = scope.ServiceProvider.GetRequiredService<ArgosDbContext>();
-    dbContext.Database.Migrate();
-}
 
 // Configure the HTTP request pipeline.
 app.UseHttpsRedirection();

@@ -1,4 +1,5 @@
 ﻿using ArgosSharp.Application.Interfaces.Scrapers;
+using ArgosSharp.Domain.Enums;
 using ArgosSharp.Domain.ValueObjects;
 
 namespace ArgosSharp.Application.UseCase.Scraper
@@ -27,5 +28,10 @@ namespace ArgosSharp.Application.UseCase.Scraper
                 jobsPostings.AddRange(await JobsStrategies[source].ProcessScraperAsync(jobParameters.Query, jobParameters.Depth));
             return jobsPostings;
         }
+        
+        public bool IsKnowSource(string source, JobType jobType)
+            => !string.IsNullOrWhiteSpace(source)
+               && ((jobType is JobType.NewsArticles && NewsStrategies.ContainsKey(source)) ||
+                   (jobType is JobType.JobPosting && JobsStrategies.ContainsKey(source)));
     }
 }

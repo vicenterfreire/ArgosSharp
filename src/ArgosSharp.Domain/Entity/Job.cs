@@ -6,11 +6,14 @@ namespace ArgosSharp.Domain.Entity
     public sealed class Job
     {
         public int Id { get; init; }
-        public string Name { get; init; }
+        public string Name { get; init; } = null!;
         public JobType JobType { get; init; }
-        public JobParameters Parameters { get; init; }
+        public JobParameters Parameters { get; init; } = null!;
         public JobPriority Priority { get; init; }
         public bool Enabled { get; init; }
+        public DateTime CreatedAtUtc { get; init; }
+        public DateTime? UpdatedAtUtc { get; init; }
+        
 
         private Job() { }
 
@@ -31,6 +34,7 @@ namespace ArgosSharp.Domain.Entity
             Parameters = parameters;
             Priority = priority;
             Enabled = enabled;
+            CreatedAtUtc = DateTime.UtcNow;
         }
     }
 }

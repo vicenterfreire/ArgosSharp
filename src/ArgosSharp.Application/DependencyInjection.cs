@@ -28,7 +28,6 @@ namespace ArgosSharp.Application
             service.AddScoped<ICreateJobExecutionUseCase, CreateJobExecutionUseCase>();
 
             service.AddHostedService<JobWorker>();
-            service.AddHostedService<JobWorker>();
 
             return service;
         }

@@ -1,4 +1,5 @@
-﻿using ArgosSharp.Domain.ValueObjects;
+using ArgosSharp.Domain.Enums;
+using ArgosSharp.Domain.ValueObjects;
 
 namespace ArgosSharp.Application.UseCase.Scraper
 {
@@ -16,5 +17,13 @@ namespace ArgosSharp.Application.UseCase.Scraper
         Task<List<NewsArticle>> GetNewsBySourceAsync(JobParameters jobParameters);
 
         Task<List<JobPosting>> GetJobsBySourceAsync(JobParameters jobParameters);
+
+        /// <summary>
+        /// Checks whether a source name is registered for the given job type.
+        /// </summary>
+        /// <param name="source">Source name to check.</param>
+        /// <param name="jobType">Job type whose catalog should be consulted.</param>
+        /// <returns><c>true</c> when the source is known for the job type; otherwise <c>false</c>.</returns>
+        bool IsKnowSource(string source, JobType jobType);
     }
 }
