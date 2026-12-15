@@ -14,13 +14,16 @@ Servidores/hosting não são atrativos no momento. O produto precisa ser viável
 - Foco **Windows** por agora; porta aberta para futura UI web; sem cross-platform neste momento.
 - UI desktop: **Blazor Hybrid (WPF)** (web-tech/Razor; evita UI clássica rígida; reaproveitável para web).
 - Desktop chama **Application/use cases diretamente** (sem hop HTTP). `ArgosSharp.Api` permanece intacta.
-- **Dual-provider EF Core** (PostgreSQL + SQLite) desde já.
+- **Dual-provider EF Core** (PostgreSQL + SQLite) desde já. **Opção A:** migrations separadas por provider (Postgres preservado; SQLite com histórico próprio).
 - **Sem LiteDB**. DB relacional é a fonte de verdade (incluindo estado da fila/execução).
 - **Não perder ao fechar** é requisito. Execução em `Processing` interrompida por fechamento => marcar como **`Failed`** com mensagem de interrompida no meio do processo (na retomada/startup).
 - Storage local: `%LocalAppData%\ArgosSharp\artifacts\jobs\{jobId}\executions\{executionId}\...` (IDs, não nomes). Usuário abre pasta pela UI.
-- DB local: `%LocalAppData%\ArgosSharp\data\argos.db` (proposto; confirmar no spec).
+- `StoragePath` no DB: **relativo à raiz de artefatos**.
+- DB local: `%LocalAppData%\ArgosSharp\data\argos.db`.
 - Logs: `%LocalAppData%\ArgosSharp\logs\`.
 - Instalação single-user, zero config externa, DB/artefatos/logs criados no primeiro start.
+- Worker no mesmo processo da UI; **2 consumers fixos** inicialmente (configurável no futuro).
+- Empacotamento: **instalador** (formato a definir na implementação).
 - IDs: **`int/int`** (Job/JobExecution) por enquanto.
 
 ## Consequências / trabalho esperado
@@ -36,6 +39,7 @@ Servidores/hosting não são atrativos no momento. O produto precisa ser viável
 
 - Modelo exato de fila durável (poll/claim), locking e re-enfileiramento de `Enqueued`.
 - Mensagem/forma do erro de interrupção e transições permitidas.
-- Estratégia de migrations dual-provider.
+- Organização exata das migrations separadas por provider (pasta/assembly/projeto) — detalhar na S3 (opção A confirmada).
 - Contrato de “abrir pasta da execução” na UI.
 - Definição de telemetria/log mínimo.
+- Formato do instalador (Velopack/MSIX/Inno Setup).

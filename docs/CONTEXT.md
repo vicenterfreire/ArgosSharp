@@ -26,7 +26,7 @@
 - Validar runtime real: Postgres/MinIO (Podman), aplicar migrations, `POST /Jobs` (201), `GET /Jobs/{id}` (200/404), `POST /JobExecution` e comportamento de falha.
 - Revisar sobreviventes/no-coverage do Stryker e adicionar testes de valor (ex.: `CreateJobExecutionUseCase`, `ScraperContext.IsKnowSource`, casos de scrapers/mapper onde fizer sentido).
 - Confirmar semântica de resposta quando enfileiramento falha (200 com `Failed` vs erro HTTP).
-- Epic 2 (desktop local-first): spec/plan/tasks/acceptance em `docs/specs/features/002-desktop-local-first/` (a escrever pelo desenvolvedor). Base: `docs/_archive/DesktopVersionIdea.md`.
+- Epic 2 (desktop local-first): spec/plan/tasks/acceptance criada em `docs/specs/features/002-desktop-local-first/` (rascunho). Confirmados: AppData `ArgosSharp`, storage path relativo, worker no mesmo processo com 2 consumers fixos, instalador, migrations dual-provider opção A (separadas por provider). Pendente: formato do instalador e organização exata das migrations por provider (S3/S6).
 - Migração .NET 10 / pacotes (planejada pelo desenvolvedor, após estabilização).
 
 ## Decisões ativas (resumo)
