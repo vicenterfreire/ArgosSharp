@@ -41,7 +41,7 @@ namespace ArgosSharp.Infrastructure
             services.AddScoped<IJobExecutionRepository, JobExecutionRepository>();
             services.AddScoped<IArtifactRepository, ArtifactRepository>();
 
-            services.AddScoped<IArtifactStorage, ArtifactStorage>();
+            services.AddScoped<IArtifactStorage, FileSystemStorage>();
 
             services.AddScoped<INewsArticlesScrapers, CaraguatatubaScraper>();
             services.AddScoped<INewsArticlesScrapers, SaoSebastiaoScraper>();

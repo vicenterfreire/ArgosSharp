@@ -29,28 +29,6 @@ namespace ArgosSharp.Infrastructure.Storage
             return new ArtifactStorageResult(StorageKey: storagePath, Size: content.Length, ContentType: contentType);
         }
 
-        public async Task<Stream> DownloadAsync(
-            string storageKey,
-            CancellationToken cancellationToken = default)
-        {
-            var memoryStream = new MemoryStream();
-
-            var args = new GetObjectArgs()
-                .WithBucket(_bucket)
-                .WithObject(storageKey)
-                .WithCallbackStream(stream =>
-                {
-                    stream.CopyTo(memoryStream);
-                });
-
-            await minioClient.GetObjectAsync(
-                args,
-                cancellationToken);
-
-            memoryStream.Position = 0;
-
-            return memoryStream;
-        }
 
         public async Task DeleteAsync(
             string storageKey,
