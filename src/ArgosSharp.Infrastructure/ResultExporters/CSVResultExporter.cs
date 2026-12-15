@@ -17,9 +17,10 @@ namespace ArgosSharp.Infrastructure.ResultExporters
         public Task<ResultExport> Export(JobExecutionResult result)
         {
             using var writer = new StringWriter();
-            using var csv = new CsvWriter(writer, CultureInfo.InvariantCulture);
+            using var csv = CsvWriter.Create(writer);
 
             csv.WriteRecords(result.Data);
+            csv.Flush();
 
             var bytes = Encoding.UTF8.GetBytes(writer.ToString());
             var stream = new MemoryStream(bytes);
