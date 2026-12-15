@@ -157,22 +157,6 @@ Clearly distinguish observed behavior from desired requirements.
 - Update documentation when requested or when documentation work is the explicit task; never change production code merely to make it match a document.
 - When code and documentation disagree, record the divergence and identify both sources.
 
-## Architecture and ADRs
-
-- `docs/architecture/architecture.md` describes the architecture implemented in
-  the current working tree. Keep **Current Architecture** separate from any
-  **Planned Architecture**.
-- `docs/domain/domain-model.md` describes only domain elements and rules supported
-  by evidence, with uncertainties made explicit.
-- Update documentation when requested or when documentation work is the explicit
-  task; never change production code merely to make it match a document.
-- Use Mermaid for repository diagrams.
-- Do not create retroactive ADRs from assumptions. An ADR requires an explicit
-  decision or clear historical evidence. Proposed ADR topics remain proposals
-  until the developer confirms them.
-- Future ADRs should normally include `Status`, `Context`, `Decision`,
-  `Alternatives`, and `Consequences`.
-
 ## Validation and handoff
 
 - Read relevant production code, tests, configuration, and existing documents
