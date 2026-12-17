@@ -18,7 +18,8 @@ namespace ArgosSharp.Desktop.Services;
 /// <inheritdoc />
 public sealed class DesktopFacade(
     IServiceScopeFactory scopeFactory,
-    ILocalAppPaths paths) : IDesktopFacade
+    ILocalAppPaths paths,
+    IDesktopLocalizer localizer) : IDesktopFacade
 {
     public async Task<IReadOnlyList<string>> GetAvailableSourcesAsync(CancellationToken cancellationToken = default)
     {
@@ -88,7 +89,7 @@ public sealed class DesktopFacade(
         var artifacts = scope.ServiceProvider.GetRequiredService<IArtifactRepository>();
 
         var job = await getJob.GetJobAsync(jobId)
-                  ?? throw new InvalidOperationException($"Job {jobId} não foi encontrado.");
+                  ?? throw new InvalidOperationException(localizer.Get("Error.JobNotFound", jobId));
 
         var request = new CreateJobExecutionRequest
         {
@@ -129,7 +130,7 @@ public sealed class DesktopFacade(
             result.Add(new JobExecutionView(
                 execution.Id,
                 execution.JobId,
-                jobNames.TryGetValue(execution.JobId, out var name) ? name : $"Job {execution.JobId}",
+                jobNames.TryGetValue(execution.JobId, out var name) ? name : localizer.Get("Label.UnknownJob", execution.JobId),
                 execution.JobStatus.ToString(),
                 Format(execution.CreatedAt),
                 Format(execution.QueuedAt),
@@ -167,7 +168,7 @@ public sealed class DesktopFacade(
         var artifacts = scope.ServiceProvider.GetRequiredService<IArtifactRepository>();
 
         var execution = await executions.GetAsync(executionId)
-                        ?? throw new InvalidOperationException($"Execução {executionId} não foi encontrada.");
+                        ?? throw new InvalidOperationException(localizer.Get("Error.ExecutionNotFound", executionId));
 
         var artifactList = await artifacts.GetByJobExecutionIdAsync(executionId);
         var storageKey = artifactList.FirstOrDefault()?.StoragePath;
@@ -189,11 +190,11 @@ public sealed class DesktopFacade(
         var artifacts = scope.ServiceProvider.GetRequiredService<IArtifactRepository>();
 
         var artifact = await artifacts.GetByIdAsync(artifactId)
-                       ?? throw new InvalidOperationException($"Artefato {artifactId} não foi encontrado.");
+                       ?? throw new InvalidOperationException(localizer.Get("Error.ArtifactNotFound", artifactId));
 
         var path = paths.ResolveArtifactPath(artifact.StoragePath);
         if (!File.Exists(path))
-            throw new FileNotFoundException("Arquivo de artefato não encontrado.", path);
+            throw new FileNotFoundException(localizer.Get("Error.ArtifactFileNotFound"), path);
 
         Process.Start(new ProcessStartInfo(path)
         {
@@ -214,11 +215,11 @@ public sealed class DesktopFacade(
         job.Enabled,
         Format(job.CreatedAtUtc));
 
-    private static TEnum ParseEnum<TEnum>(string value, string parameterName) where TEnum : struct, Enum
+    private TEnum ParseEnum<TEnum>(string value, string parameterName) where TEnum : struct, Enum
     {
         if (!Enum.TryParse(value, ignoreCase: true, out TEnum parsed) || !Enum.IsDefined(parsed))
         {
-            throw new ArgumentException($"Valor inválido para {parameterName}: {value}", parameterName);
+            throw new ArgumentException(localizer.Get("Error.InvalidValue", parameterName, value), parameterName);
         }
 
         return parsed;

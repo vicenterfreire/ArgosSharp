@@ -34,9 +34,11 @@
 
 - `src/ArgosSharp.Desktop/MainWindow.xaml.cs` — hospeda `Main.razor` em `BlazorWebView` (`#app`); atribui `BlazorWebView.Services` ao provider do host, define o ícone da janela e injeta `IDesktopFacade` como parâmetro do componente.
 - `src/ArgosSharp.Desktop/Assets/argossharp.ico` — ícone multi-tamanho da janela/taskbar; `src/ArgosSharp.Desktop/wwwroot/logo.png` — mesma marca no cabeçalho da UI.
-- `src/ArgosSharp.Desktop/Main.razor` — cria jobs, inicia execuções, lista jobs/execuções/artefatos, mostra erro, abre o arquivo pelo nome e abre a pasta de artefatos; polling leve enquanto há execuções ativas.
+- `src/ArgosSharp.Desktop/Main.razor` — cria jobs, inicia execuções, lista jobs/execuções/artefatos, mostra erro, abre o arquivo pelo nome e abre a pasta de artefatos; seletor de idioma PT/EN; polling leve enquanto há execuções ativas.
 - `src/ArgosSharp.Desktop/Shared/IDesktopFacade.cs` — fronteira da UI; a UI não acessa `DbContext`, repositórios ou infraestrutura diretamente.
-- `src/ArgosSharp.Desktop/Services/DesktopFacade.cs` — chama os casos de uso da Application, monta os view models da UI e abre artefatos/pasta com o shell do Windows.
+- `src/ArgosSharp.Desktop/Shared/IDesktopLocalizer.cs` — fronteira de i18n da UI/facade com `pt-BR`/`en-US` e evento de troca.
+- `src/ArgosSharp.Desktop/Services/DesktopFacade.cs` — chama os casos de uso da Application, monta os view models da UI, abre artefatos/pasta com o shell do Windows e traduz suas próprias mensagens.
+- `src/ArgosSharp.Desktop/Services/DesktopLocalizer.cs` — tabela PT/EN em código, preferência em `data/ui-language.txt` e `LanguageChanged` para redesenhar a UI sem reinício.
 - `src/ArgosSharp.Desktop/Workers/LocalJobExecutionQueue.cs` — fila durável no DB: `Enqueued` sobrevive ao processo, claim atômico (2 consumidores) e recuperação de `Processing` órfão.
 - `src/ArgosSharp.Desktop/Workers/LocalJobWorker.cs` — dois `BackgroundService` consumers no mesmo processo.
 - `src/ArgosSharp.Desktop/Configuration/LocalBootstrapper.cs` — cria diretórios, `EnsureCreated()` do SQLite e marca execuções interrompidas como `Failed`.
