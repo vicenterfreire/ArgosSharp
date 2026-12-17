@@ -79,6 +79,22 @@ namespace ArgosSharp.Infrastructure.UnitTests.Mapper
             article.Link.Should().Be("No link");
             article.Abstract.Should().Be(string.Empty);
         }
+
+        [Test]
+        public void Map_WhenDateHasPrefix_ShouldExtractDatePattern()
+        {
+            var parserMock = new Mock<IHtmlParser>();
+            var selectors = new ScraperSelectors { Date = "selectors.date" };
+
+            parserMock
+                .Setup(p => p.QueryText("html", selectors.Date))
+                .Returns("Publicado em 14/12/2026");
+
+            var article = NewsMapper.Map("html", parserMock.Object, selectors, "caraguatatuba");
+
+            article.DateTime.Should().Be(new DateTime(2026, 12, 14));
+            article.Year.Should().Be(2026);
+        }
     }
 }
 

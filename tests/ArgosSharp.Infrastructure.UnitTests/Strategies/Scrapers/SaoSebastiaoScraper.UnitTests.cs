@@ -66,7 +66,7 @@ namespace ArgosSharp.Infrastructure.UnitTests.Strategies.Scrapers
         private void SetupNews(params string[] news)
         {
             _parserMock
-                .Setup(x => x.QueryTexts(Html,
+                .Setup(x => x.QueryHtmls(Html,
                     It.Is<string>(s => s.Contains("page-content"))))
                 .Returns(news.ToList());
         }

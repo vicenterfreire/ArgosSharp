@@ -22,6 +22,15 @@
         string? QueryAttribute(string html, string selector, string attributeName);
 
         /// <summary>
+        /// Parses the provided HTML and returns the outer HTML of all elements
+        /// matching the specified CSS selector, so they can be parsed again.
+        /// </summary>
+        /// <param name="html">The HTML content to parse.</param>
+        /// <param name="selector">The CSS selector to match.</param>
+        /// <returns>An enumerable collection of HTML fragments from all matched elements.</returns>
+        IEnumerable<string> QueryHtmls(string html, string selector);
+
+        /// <summary>
         /// Parses the provided HTML and extracts the text content of all elements
         /// matching the specified CSS selector.
         /// </summary>

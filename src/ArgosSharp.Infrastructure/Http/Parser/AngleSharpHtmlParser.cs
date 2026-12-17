@@ -28,6 +28,16 @@ namespace ArgosSharp.Infrastructure.Http.Parser
         }
 
         /// <inheritdoc cref="ArgoSharp.IHtmlParser" />
+        public IEnumerable<string> QueryHtmls(string html, string selector)
+        {
+            if (string.IsNullOrWhiteSpace(selector))
+                return [];
+
+            var document = _htmlParser.ParseDocument(html);
+            return document.QuerySelectorAll(selector).Select(x => x.OuterHtml);
+        }
+
+        /// <inheritdoc cref="ArgoSharp.IHtmlParser" />
         public IEnumerable<string> QueryTexts(string html, string selector)
         {
             if (string.IsNullOrWhiteSpace(selector))

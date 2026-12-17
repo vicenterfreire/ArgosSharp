@@ -113,5 +113,17 @@ namespace ArgosSharp.Infrastructure.UnitTests.Http.Parser
 
             result.Should().BeNull();
         }
+
+        [Test]
+        public void QueryHtmls_WhenMultipleElements_ReturnsOuterHtml()
+        {
+            var html = "<div class='card'><h1>One</h1></div><div class='card'><h1>Two</h1></div>";
+
+            var result = _htmlParser.QueryHtmls(html, "div.card").ToList();
+
+            result.Should().HaveCount(2);
+            result[0].Should().Contain("<h1>One</h1>");
+            result[1].Should().Contain("<h1>Two</h1>");
+        }
     }
 }

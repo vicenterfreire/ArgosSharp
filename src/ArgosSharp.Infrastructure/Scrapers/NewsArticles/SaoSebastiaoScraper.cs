@@ -57,7 +57,7 @@ namespace ArgosSharp.Infrastructure.Scrapers.NewsArticles
 
         private List<string> GetNewsIfExists(string document)
         {
-            var news = parser.QueryTexts(document, Selectors.News).ToList();
+            var news = parser.QueryHtmls(document, Selectors.News).ToList();
 
             logger.LogInformation("Found {NewsCount} news", news.Count);
             
