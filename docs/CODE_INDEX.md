@@ -32,7 +32,8 @@
 
 ## Desktop (Blazor Hybrid / WPF)
 
-- `src/ArgosSharp.Desktop/MainWindow.xaml.cs` — hospeda `Main.razor` em `BlazorWebView` (`#app`); atribui `BlazorWebView.Services` ao provider do host e injeta `IDesktopFacade` como parâmetro do componente.
+- `src/ArgosSharp.Desktop/MainWindow.xaml.cs` — hospeda `Main.razor` em `BlazorWebView` (`#app`); atribui `BlazorWebView.Services` ao provider do host, define o ícone da janela e injeta `IDesktopFacade` como parâmetro do componente.
+- `src/ArgosSharp.Desktop/Assets/argossharp.ico` — ícone multi-tamanho da janela/taskbar; `src/ArgosSharp.Desktop/wwwroot/logo.png` — mesma marca no cabeçalho da UI.
 - `src/ArgosSharp.Desktop/Main.razor` — cria jobs, inicia execuções, lista jobs/execuções/artefatos, mostra erro e abre a pasta de artefatos; polling leve enquanto há execuções ativas.
 - `src/ArgosSharp.Desktop/Shared/IDesktopFacade.cs` — fronteira da UI; a UI não acessa `DbContext`, repositórios ou infraestrutura diretamente.
 - `src/ArgosSharp.Desktop/Services/DesktopFacade.cs` — chama os casos de uso da Application e monta os view models da UI.

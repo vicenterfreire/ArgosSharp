@@ -9,6 +9,7 @@
     <UseWPF>true</UseWPF>
     <RootNamespace>ArgosSharp.Desktop</RootNamespace>
     <AssemblyName>ArgosSharp.Desktop</AssemblyName>
+    <ApplicationIcon>Assets\argossharp.ico</ApplicationIcon>
   </PropertyGroup>
 
   <ItemGroup>
@@ -16,6 +17,10 @@
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="11.0.1" />
     <PackageReference Include="Microsoft.Extensions.Http" Version="11.0.1" />
     <PackageReference Include="Microsoft.Extensions.Hosting" Version="11.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\argossharp.ico" />
   </ItemGroup>
 
   <ItemGroup>
