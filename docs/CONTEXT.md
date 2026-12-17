@@ -18,6 +18,7 @@
 - **FATO (correção):** `ConfigureDesktop()` chama `AddWpfBlazorWebView()` e `MainWindow` atribui `BlazorWebView.Services`; sem ambos o WebView2 abria em branco. Validado por inspeção do DOM renderizado (`document.documentElement.outerHTML`).
 - **FATO (código):** Ícone `.ico` multi-tamanho (16–256 px) em `Assets/`, usado como `ApplicationIcon` e `Window.Icon`; logo PNG exibida no cabeçalho. Carregamento da logo validado por `naturalWidth = 256` no WebView2.
 - **FATO (correção):** seletores `::text()`/`::attr()` removidos dos scrapers de notícias; `IHtmlParser.QueryAttribute()` lê `href` explicitamente e seletores vazios são ignorados. Isso eliminou `The string did not match the expected pattern.` no mapeamento com AngleSharp.
+- **FATO (correção):** `CSVResultExporter` converte `NewsArticle`/`JobPosting` em dicionários antes de `WriteRecords`, pois CsvHelper 34 exige `[CsvRecord]` ou registro dinâmico. O Domain continua sem dependência do CsvHelper.
 - **FATO (código):** `AddApplicationCore()` separa os serviços da Application do `JobWorker` padrão; a API continua usando `AddApplication()` inalterado.
 - **FATO (código):** `AddLocalInfrastructure()` registra `ArgosDbContext` com SQLite e reusa repositórios/scrapers/exporters/`FileSystemStorage`; `AddInfrastructure()` (API) permanece com Npgsql + MinIO client.
 - **FATO (código):** `LocalJobExecutionQueue` usa o DB como fila durável (claim de `Enqueued` com 2 consumidores) e recupera `Processing` órfão como `Failed`; `LocalBootstrapper` roda `EnsureCreated()` e cria diretórios locais.
