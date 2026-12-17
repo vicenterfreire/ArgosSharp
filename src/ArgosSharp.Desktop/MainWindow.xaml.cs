@@ -9,7 +9,7 @@ namespace ArgosSharp.Desktop;
 /// </summary>
 public partial class MainWindow : Window
 {
-    public MainWindow(IDesktopFacade facade, IServiceProvider services)
+    public MainWindow(IDesktopFacade facade, IDesktopLocalizer localizer, IServiceProvider services)
     {
         InitializeComponent();
 
@@ -23,7 +23,8 @@ public partial class MainWindow : Window
         };
         rootComponent.Parameters = new Dictionary<string, object?>
         {
-            ["Facade"] = facade
+            ["Facade"] = facade,
+            ["Localizer"] = localizer
         };
 
         BlazorWebView.RootComponents.Add(rootComponent);

@@ -5,7 +5,7 @@
 ## Estado verificado
 
 - **FATO:** `dotnet build ArgosSharp.slnx` compila (0 erros; 6 avisos `NU1510` preexistentes em Domain/Application).
-- **FATO:** `dotnet test ArgosSharp.slnx` passou: 129 testes (Domain 30, Application 15, Infrastructure 51, API 27, Desktop 6).
+- **FATO:** `dotnet test ArgosSharp.slnx` passou: 137 testes (Domain 30, Application 15, Infrastructure 51, API 27, Desktop 14).
 - **FATO:** Smoke do host desktop: `Host.CreateApplicationBuilder` + `ConfigureDesktop()` iniciou/parou, `EnsureCreated()` criou o SQLite local, `LocalJobWorker` executou sem erro e a janela WPF/BlazorWebView renderizou (captura de tela).
 - **FATO:** Smoke de `IDesktopFacade`: listou 3 sources e criou/listou 1 job no SQLite local. O DB usado no smoke foi removido ao final; a aplicação recria o schema na próxima execução.
 - **FATO:** Stryker executado em 2026-12-15 (`dotnet-stryker -- --solution ArgosSharp.slnx --concurrency 4`). Score **29,11%** (killed 126, survived 32, timeout 5, compile error 28, no coverage 287, ignored 83; 163 testados de 561). Relatório: `StrykerOutput/2026-12-15.02-09-45/reports/mutation-report.html`.
@@ -33,6 +33,7 @@
 - **FATO (testes):** testes adicionados/ajustados para `JobProcessorService` (status/timestamps), `JobsController` (404), `CreateJobValidator` (JobType/Priority inválidos, source vazia/não registrada/registrada).
 - **FATO (docs):** documentação consolidada em `docs/`; `specs/` e `knowledge-base/` movidos para dentro de `docs/`; diagramas/rascunhos arquivados.
 - **FATO (docs):** `docs/index.md` é o manual do usuário final do desktop (primeiro uso, criação/execução de jobs, artefatos, caminhos locais e solução de problemas); `docs/CODE_INDEX.md` continua como índice técnico.
+- **FATO (código):** i18n do desktop: `IDesktopLocalizer`/`DesktopLocalizer` com `pt-BR` e `en-US`, preferência persistida em `data/ui-language.txt`, seletor no cabeçalho e tradução de rótulos/status/mensagens do facade sem alterar Domain/Application.
 
 ## Pendências conhecidas
 
