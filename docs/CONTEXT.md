@@ -5,7 +5,7 @@
 ## Estado verificado
 
 - **FATO:** `dotnet build ArgosSharp.slnx` compila (0 erros; 6 avisos `NU1510` preexistentes em Domain/Application).
-- **FATO:** `dotnet test ArgosSharp.slnx` passou: 120 testes (Domain 30, Application 15, Infrastructure 42, API 27, Desktop 6).
+- **FATO:** `dotnet test ArgosSharp.slnx` passou: 129 testes (Domain 30, Application 15, Infrastructure 51, API 27, Desktop 6).
 - **FATO:** Smoke do host desktop: `Host.CreateApplicationBuilder` + `ConfigureDesktop()` iniciou/parou, `EnsureCreated()` criou o SQLite local, `LocalJobWorker` executou sem erro e a janela WPF/BlazorWebView renderizou (captura de tela).
 - **FATO:** Smoke de `IDesktopFacade`: listou 3 sources e criou/listou 1 job no SQLite local. O DB usado no smoke foi removido ao final; a aplicação recria o schema na próxima execução.
 - **FATO:** Stryker executado em 2026-12-15 (`dotnet-stryker -- --solution ArgosSharp.slnx --concurrency 4`). Score **29,11%** (killed 126, survived 32, timeout 5, compile error 28, no coverage 287, ignored 83; 163 testados de 561). Relatório: `StrykerOutput/2026-12-15.02-09-45/reports/mutation-report.html`.
@@ -24,7 +24,7 @@
 - **FATO (código):** `AddLocalInfrastructure()` registra `ArgosDbContext` com SQLite e reusa repositórios/scrapers/exporters/`FileSystemStorage`; `AddInfrastructure()` (API) permanece com Npgsql + MinIO client.
 - **FATO (código):** `LocalJobExecutionQueue` usa o DB como fila durável (claim de `Enqueued` com 2 consumidores) e recupera `Processing` órfão como `Failed`; `LocalBootstrapper` roda `EnsureCreated()` e cria diretórios locais.
 - **FATO (código):** `LocalAppPaths` resolve `%LocalAppData%\ArgosSharp\data\argos.db`, `artifacts\` e `logs\`, com validação de traversal; logger em arquivo instalado no host local.
-- **FATO (código):** UI `Main.razor`: criar job, executar, listar jobs/execuções/artefatos, exibir erro, abrir pasta de artefatos e polling de status.
+- **FATO (código):** UI `Main.razor`: criar job, executar, listar jobs/execuções/artefatos, exibir erro, abrir arquivo de artefato pelo nome, abrir pasta de artefatos e polling de status. `IDesktopFacade.OpenArtifactAsync` valida a chave relativa, confirma que o arquivo existe e usa `Process.Start` com `UseShellExecute` para o programa padrão do Windows.
 - **FATO (código):** `CreateJobExecutionUseCase` captura falha de enfileiramento/persistência, marca execução como `Failed` e retorna a execução (não relança). *Impacto de contrato:* em falha de enfileiramento o controller passa a retornar `200 OK` com execução `Failed` (antes propagaria exceção/500) — confirmar semântica desejada.
 - **FATO (código):** `JobProcessorService` captura exceção de processamento, marca `Failed` e persiste (não relança).
 - **FATO (código):** Validação de `Sources` contra scrapers registrados por `JobType` via `IScraperContext.IsKnowSource(source, jobType)`; `CreateJobValidator` aplica quando `IScraperContext` é injetado (opcional).

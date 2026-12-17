@@ -183,6 +183,26 @@ public sealed class DesktopFacade(
         return directory;
     }
 
+    public async Task<string> OpenArtifactAsync(int artifactId, CancellationToken cancellationToken = default)
+    {
+        using var scope = scopeFactory.CreateScope();
+        var artifacts = scope.ServiceProvider.GetRequiredService<IArtifactRepository>();
+
+        var artifact = await artifacts.GetByIdAsync(artifactId)
+                       ?? throw new InvalidOperationException($"Artefato {artifactId} não foi encontrado.");
+
+        var path = paths.ResolveArtifactPath(artifact.StoragePath);
+        if (!File.Exists(path))
+            throw new FileNotFoundException("Arquivo de artefato não encontrado.", path);
+
+        Process.Start(new ProcessStartInfo(path)
+        {
+            UseShellExecute = true
+        });
+
+        return path;
+    }
+
     private static JobView Map(ArgosSharp.Domain.Entity.Job job) => new(
         job.Id,
         job.Name,

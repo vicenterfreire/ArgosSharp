@@ -22,4 +22,9 @@ public interface IDesktopFacade
     /// Opens the local artifact folder for an execution and returns the path.
     /// </summary>
     Task<string> OpenArtifactsFolderAsync(int executionId, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Opens a single artifact file with the Windows default application and returns its path.
+    /// </summary>
+    Task<string> OpenArtifactAsync(int artifactId, CancellationToken cancellationToken = default);
 }

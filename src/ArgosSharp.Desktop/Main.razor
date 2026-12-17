@@ -202,7 +202,10 @@
                         {
                             <div class="list-item" @key="artifact.Id">
                                 <div class="list-item-header">
-                                    <span class="list-item-title">@artifact.FileName</span>
+                                    <button class="list-item-title file-link" title="Abrir arquivo"
+                                            @onclick="() => OpenArtifactAsync(artifact.Id)" disabled="@busy">
+                                        @artifact.FileName
+                                    </button>
                                     <span class="badge neutral">@FormatSize(artifact.Size)</span>
                                 </div>
                                 <div class="path-note">@artifact.StoragePath</div>
@@ -324,6 +327,15 @@
         {
             var path = await Facade.OpenArtifactsFolderAsync(executionId, _lifetime.Token);
             statusMessage = $"Pasta aberta: {path}";
+        });
+    }
+
+    private async Task OpenArtifactAsync(int artifactId)
+    {
+        await RunAsync(async () =>
+        {
+            var path = await Facade.OpenArtifactAsync(artifactId, _lifetime.Token);
+            statusMessage = $"Arquivo aberto: {path}";
         });
     }
 
