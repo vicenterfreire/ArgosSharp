@@ -20,10 +20,11 @@ namespace ArgosSharp.Infrastructure.Scrapers.NewsArticles
         {
             Pagination = "div[id*='news_paging'] > li",
             News = "div[id*='page-content'] > article",
-            Date = "div[class*='notice-date']::text()",
-            Title = "h2 > a::text()",
+            Date = "div[class*='notice-date']",
+            Title = "h2 > a",
             Abstract = "",
-            Link = "h2 > a::attr(href)"
+            Link = "h2 > a",
+            LinkAttribute = "href"
         };
 
         public async Task<List<NewsArticle>> ProcessScraperAsync(string searchTerm, int depth)
@@ -56,7 +57,7 @@ namespace ArgosSharp.Infrastructure.Scrapers.NewsArticles
 
         private List<string> GetNewsIfExists(string document)
         {
-            var news = parser.QueryTexts(document, Selectors.News).ToList();
+            var news = parser.QueryHtmls(document, Selectors.News).ToList();
 
             logger.LogInformation("Found {NewsCount} news", news.Count);
             

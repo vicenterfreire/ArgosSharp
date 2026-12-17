@@ -1,0 +1,450 @@
+@page "/"
+@using Microsoft.AspNetCore.Components
+@implements IDisposable
+
+<div class="app-shell">
+    <header class="app-header">
+        <img class="brand-logo" src="logo.png" alt="ArgosSharp" />
+        <div>
+            <h1>ArgosSharp</h1>
+            <p>Local collection jobs, executions and artifacts — no external services required.</p>
+        </div>
+    </header>
+
+    <main class="app-main">
+        @if (!string.IsNullOrWhiteSpace(errorMessage))
+        {
+            <div class="alert error">@errorMessage</div>
+        }
+
+        @if (!string.IsNullOrWhiteSpace(statusMessage))
+        {
+            <div class="alert success">@statusMessage</div>
+        }
+
+        <div class="toolbar">
+            <h2>Workspace</h2>
+            <div>
+                <button class="btn secondary small" @onclick="RefreshAllAsync" disabled="@busy">Refresh</button>
+            </div>
+        </div>
+
+        <div class="grid">
+            <section class="card">
+                <h3>New job</h3>
+
+                <EditForm Model="@form" OnValidSubmit="CreateJobAsync">
+                    <div class="form-grid">
+                        <label>
+                            Name
+                            <input @bind="form.Name" disabled="@busy" placeholder="Flood alerts — North coast" />
+                        </label>
+
+                        <label>
+                            Type
+                            <select @bind="form.JobType" disabled="@busy">
+                                <option value="NewsArticles">NewsArticles</option>
+                            </select>
+                        </label>
+
+                        <label>
+                            Search query
+                            <input @bind="form.Query" disabled="@busy" placeholder="alagamento" />
+                        </label>
+
+                        <label>
+                            Sources
+                            <div class="list-actions">
+                                @if (availableSources.Count == 0)
+                                {
+                                    <span class="path-note">No registered sources.</span>
+                                }
+                                else
+                                {
+                                    @foreach (var source in availableSources)
+                                    {
+                                        <label class="badge neutral" style="cursor: pointer;">
+                                            <input type="checkbox"
+                                                   style="width: auto; margin-right: 5px;"
+                                                   checked="@form.Sources.Contains(source)"
+                                                   @onchange="@(args => ToggleSource(source, args.Value?.ToString() == "True"))"
+                                                   disabled="@busy" />
+                                            @source
+                                        </label>
+                                    }
+                                }
+                            </div>
+                        </label>
+
+                        <label>
+                            Depth (pages)
+                            <input type="number" min="1" @bind="form.Depth" disabled="@busy" />
+                        </label>
+
+                        <label>
+                            Priority
+                            <select @bind="form.Priority" disabled="@busy">
+                                <option value="Low">Low</option>
+                                <option value="Normal">Normal</option>
+                                <option value="High">High</option>
+                            </select>
+                        </label>
+
+                        <label style="display: flex; align-items: center; gap: 8px;">
+                            <input type="checkbox" style="width: auto;" @bind="form.Enabled" disabled="@busy" />
+                            Enabled
+                        </label>
+
+                        <button class="btn" type="submit" disabled="@busy">Create job</button>
+                    </div>
+                </EditForm>
+            </section>
+
+            <div style="display: grid; gap: 20px;">
+                <section class="card">
+                    <h3>Jobs (@jobs.Count)</h3>
+
+                    @if (jobs.Count == 0)
+                    {
+                        <div class="empty">No jobs yet. Create one to get started.</div>
+                    }
+                    else
+                    {
+                        <div class="list">
+                            @foreach (var job in jobs)
+                            {
+                                <div class="list-item @(job.Id == selectedJobId ? "selected" : "")" @key="job.Id">
+                                    <div class="list-item-header">
+                                        <span class="list-item-title">@job.Name</span>
+                                        <span class="badge neutral">@job.Priority</span>
+                                    </div>
+                                    <div class="list-item-meta">
+                                        @job.JobType · @job.Sources.Count source(s) · depth @job.Depth · @job.CreatedAt
+                                    </div>
+                                    <div class="list-item-meta">Query: @job.Query</div>
+                                    <div class="list-actions">
+                                        <button class="btn small" @onclick="() => StartExecutionAsync(job.Id)" disabled="@busy">
+                                            Run
+                                        </button>
+                                        <button class="btn secondary small" @onclick="() => SelectJobAsync(job.Id)" disabled="@busy">
+                                            Select
+                                        </button>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    }
+                </section>
+
+                <section class="card">
+                    <h3>Executions (@executions.Count)</h3>
+
+                    @if (executions.Count == 0)
+                    {
+                        <div class="empty">No executions yet.</div>
+                    }
+                    else
+                    {
+                        <div class="list">
+                            @foreach (var execution in executions)
+                            {
+                                <div class="list-item @(execution.Id == selectedExecutionId ? "selected" : "")" @key="execution.Id">
+                                    <div class="list-item-header">
+                                        <span class="list-item-title">#@execution.Id — @execution.JobName</span>
+                                        <span class="badge @StatusClass(execution.Status)">@execution.Status</span>
+                                    </div>
+                                    <div class="list-item-meta">
+                                        Created @execution.CreatedAt · @execution.ArtifactCount artifact(s)
+                                    </div>
+                                    <div class="list-actions">
+                                        <button class="btn secondary small" @onclick="() => SelectExecutionAsync(execution.Id)" disabled="@busy">
+                                            Details
+                                        </button>
+                                        <button class="btn secondary small" @onclick="() => OpenFolderAsync(execution.Id)" disabled="@busy">
+                                            Open folder
+                                        </button>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    }
+                </section>
+            </div>
+        </div>
+
+        @if (selectedExecution is not null)
+        {
+            <section class="card">
+                <h3>Execution #@selectedExecution.Id — @selectedExecution.JobName</h3>
+
+                <div class="detail-grid">
+                    <div class="detail"><span>Status</span><strong>@selectedExecution.Status</strong></div>
+                    <div class="detail"><span>Created</span><strong>@selectedExecution.CreatedAt</strong></div>
+                    <div class="detail"><span>Queued</span><strong>@(selectedExecution.QueuedAt ?? "—")</strong></div>
+                    <div class="detail"><span>Started</span><strong>@(selectedExecution.StartedAt ?? "—")</strong></div>
+                    <div class="detail"><span>Finished</span><strong>@(selectedExecution.FinishedAt ?? "—")</strong></div>
+                </div>
+
+                @if (!string.IsNullOrWhiteSpace(selectedExecution.Error))
+                {
+                    <pre class="error">@selectedExecution.Error</pre>
+                }
+
+                <h3 style="margin-top: 18px;">Artifacts (@selectedArtifacts.Count)</h3>
+                @if (selectedArtifacts.Count == 0)
+                {
+                    <div class="empty">No artifacts produced by this execution yet.</div>
+                }
+                else
+                {
+                    <div class="list">
+                        @foreach (var artifact in selectedArtifacts)
+                        {
+                            <div class="list-item" @key="artifact.Id">
+                                <div class="list-item-header">
+                                    <button class="list-item-title file-link" title="Abrir arquivo"
+                                            @onclick="() => OpenArtifactAsync(artifact.Id)" disabled="@busy">
+                                        @artifact.FileName
+                                    </button>
+                                    <span class="badge neutral">@FormatSize(artifact.Size)</span>
+                                </div>
+                                <div class="path-note">@artifact.StoragePath</div>
+                            </div>
+                        }
+                    </div>
+                }
+            </section>
+        }
+    </main>
+</div>
+
+@code {
+    [Parameter]
+    public IDesktopFacade Facade { get; set; } = default!;
+
+    private readonly CancellationTokenSource _lifetime = new();
+    private readonly JobFormModel form = new();
+
+    private IReadOnlyList<string> availableSources = Array.Empty<string>();
+    private IReadOnlyList<JobView> jobs = Array.Empty<JobView>();
+    private IReadOnlyList<JobExecutionView> executions = Array.Empty<JobExecutionView>();
+    private IReadOnlyList<ArtifactView> selectedArtifacts = Array.Empty<ArtifactView>();
+
+    private int selectedJobId;
+    private int? selectedExecutionId;
+    private JobExecutionView? selectedExecution;
+    private string? statusMessage;
+    private string? errorMessage;
+    private bool busy;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadAllAsync();
+        _ = PollExecutionsAsync();
+    }
+
+    private async Task LoadAllAsync()
+    {
+        availableSources = await Facade.GetAvailableSourcesAsync(_lifetime.Token);
+        jobs = await Facade.GetJobsAsync(_lifetime.Token);
+        await LoadExecutionsAsync();
+
+        if (selectedJobId == 0 && jobs.Count > 0)
+        {
+            selectedJobId = jobs[0].Id;
+        }
+    }
+
+    private async Task RefreshAllAsync()
+    {
+        await RunAsync(LoadAllAsync, "Workspace atualizado.");
+    }
+
+    private async Task LoadExecutionsAsync()
+    {
+        executions = await Facade.GetExecutionsAsync(_lifetime.Token);
+
+        if (selectedExecutionId is not null)
+        {
+            selectedExecution = executions.FirstOrDefault(x => x.Id == selectedExecutionId.Value);
+        }
+    }
+
+    private async Task CreateJobAsync()
+    {
+        await RunAsync(async () =>
+        {
+            var input = new JobInput(
+                form.Name,
+                form.JobType,
+                form.Query,
+                form.Sources.ToList(),
+                form.Depth,
+                form.Priority,
+                form.Enabled);
+
+            var job = await Facade.CreateJobAsync(input, _lifetime.Token);
+            form.Reset();
+            selectedJobId = job.Id;
+            await LoadAllAsync();
+            statusMessage = $"Job #{job.Id} criado.";
+        });
+    }
+
+    private async Task StartExecutionAsync(int jobId)
+    {
+        await RunAsync(async () =>
+        {
+            selectedJobId = jobId;
+            var execution = await Facade.StartExecutionAsync(jobId, _lifetime.Token);
+            await LoadExecutionsAsync();
+            selectedExecutionId = execution.Id;
+            selectedExecution = execution;
+            selectedArtifacts = await Facade.GetArtifactsAsync(execution.Id, _lifetime.Token);
+            statusMessage = $"Execução #{execution.Id} enfileirada.";
+        });
+    }
+
+    private async Task SelectJobAsync(int jobId)
+    {
+        selectedJobId = jobId;
+        await InvokeAsync(StateHasChanged);
+    }
+
+    private async Task SelectExecutionAsync(int executionId)
+    {
+        await RunAsync(async () =>
+        {
+            selectedExecutionId = executionId;
+            await LoadExecutionsAsync();
+            selectedArtifacts = await Facade.GetArtifactsAsync(executionId, _lifetime.Token);
+        });
+    }
+
+    private async Task OpenFolderAsync(int executionId)
+    {
+        await RunAsync(async () =>
+        {
+            var path = await Facade.OpenArtifactsFolderAsync(executionId, _lifetime.Token);
+            statusMessage = $"Pasta aberta: {path}";
+        });
+    }
+
+    private async Task OpenArtifactAsync(int artifactId)
+    {
+        await RunAsync(async () =>
+        {
+            var path = await Facade.OpenArtifactAsync(artifactId, _lifetime.Token);
+            statusMessage = $"Arquivo aberto: {path}";
+        });
+    }
+
+    private void ToggleSource(string source, bool selected)
+    {
+        if (selected && !form.Sources.Contains(source))
+        {
+            form.Sources.Add(source);
+        }
+        else if (!selected)
+        {
+            form.Sources.Remove(source);
+        }
+    }
+
+    private async Task PollExecutionsAsync()
+    {
+        using var timer = new PeriodicTimer(TimeSpan.FromSeconds(2));
+
+        try
+        {
+            while (await timer.WaitForNextTickAsync(_lifetime.Token))
+            {
+                if (!executions.Any(x => x.Status is "Enqueued" or "Processing"))
+                {
+                    continue;
+                }
+
+                await InvokeAsync(async () =>
+                {
+                    await LoadExecutionsAsync();
+                    StateHasChanged();
+                });
+            }
+        }
+        catch (OperationCanceledException)
+        {
+        }
+    }
+
+    private async Task RunAsync(Func<Task> action, string? successMessage = null)
+    {
+        if (busy)
+        {
+            return;
+        }
+
+        busy = true;
+        errorMessage = null;
+        statusMessage = null;
+
+        try
+        {
+            await action();
+            if (successMessage is not null)
+            {
+                statusMessage = successMessage;
+            }
+        }
+        catch (Exception ex)
+        {
+            errorMessage = ex.Message;
+        }
+        finally
+        {
+            busy = false;
+        }
+    }
+
+    private static string StatusClass(string status) => status.ToLowerInvariant() switch
+    {
+        "enqueued" => "enqueued",
+        "processing" => "processing",
+        "completed" => "completed",
+        "failed" => "failed",
+        _ => "neutral"
+    };
+
+    private static string FormatSize(long bytes) => bytes switch
+    {
+        < 1024 => $"{bytes} B",
+        < 1024 * 1024 => $"{bytes / 1024.0:F1} KB",
+        _ => $"{bytes / (1024.0 * 1024.0):F1} MB"
+    };
+
+    public void Dispose()
+    {
+        _lifetime.Cancel();
+        _lifetime.Dispose();
+    }
+
+    private sealed class JobFormModel
+    {
+        public string Name { get; set; } = string.Empty;
+        public string JobType { get; set; } = "NewsArticles";
+        public string Query { get; set; } = string.Empty;
+        public List<string> Sources { get; } = new();
+        public int Depth { get; set; } = 1;
+        public string Priority { get; set; } = "Normal";
+        public bool Enabled { get; set; } = true;
+
+        public void Reset()
+        {
+            Name = string.Empty;
+            Query = string.Empty;
+            Sources.Clear();
+            Depth = 1;
+            Priority = "Normal";
+            Enabled = true;
+        }
+    }
+}

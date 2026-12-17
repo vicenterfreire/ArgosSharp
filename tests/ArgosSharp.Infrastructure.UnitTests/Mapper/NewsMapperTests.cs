@@ -24,7 +24,7 @@ namespace ArgosSharp.Infrastructure.UnitTests.Mapper
 
             parserMock.Setup(p => p.QueryText("html", selectors.Date)).Returns("25/12/2026");
             parserMock.Setup(p => p.QueryText("html", selectors.Title)).Returns("Title Test");
-            parserMock.Setup(p => p.QueryText("html", selectors.Link)).Returns("https://example.com");
+            parserMock.Setup(p => p.QueryAttribute("html", selectors.Link, selectors.LinkAttribute)).Returns("https://example.com");
             parserMock.Setup(p => p.QueryText("html", selectors.Abstract)).Returns("Summary");
 
             // Act
@@ -54,7 +54,7 @@ namespace ArgosSharp.Infrastructure.UnitTests.Mapper
 
             parserMock.Setup(p => p.QueryText("html", selectors.Date)).Returns("01/01/2026");
             parserMock.Setup(p => p.QueryText("html", selectors.Title)).Returns("Title");
-            parserMock.Setup(p => p.QueryText("html", selectors.Link)).Returns("Link");
+            parserMock.Setup(p => p.QueryAttribute("html", selectors.Link, selectors.LinkAttribute)).Returns("Link");
             parserMock.Setup(p => p.QueryText("html", selectors.Abstract)).Returns((string?)null);
 
             // Act
@@ -78,6 +78,22 @@ namespace ArgosSharp.Infrastructure.UnitTests.Mapper
             article.Title.Should().Be("No title");
             article.Link.Should().Be("No link");
             article.Abstract.Should().Be(string.Empty);
+        }
+
+        [Test]
+        public void Map_WhenDateHasPrefix_ShouldExtractDatePattern()
+        {
+            var parserMock = new Mock<IHtmlParser>();
+            var selectors = new ScraperSelectors { Date = "selectors.date" };
+
+            parserMock
+                .Setup(p => p.QueryText("html", selectors.Date))
+                .Returns("Publicado em 14/12/2026");
+
+            var article = NewsMapper.Map("html", parserMock.Object, selectors, "caraguatatuba");
+
+            article.DateTime.Should().Be(new DateTime(2026, 12, 14));
+            article.Year.Should().Be(2026);
         }
     }
 }
