@@ -1,0 +1,15 @@
+<Window x:Class="ArgosSharp.Desktop.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:b="clr-namespace:Microsoft.AspNetCore.Components.WebView.Wpf;assembly=Microsoft.AspNetCore.Components.WebView.Wpf"
+        Title="ArgosSharp"
+        Height="820"
+        Width="1200"
+        MinHeight="620"
+        MinWidth="940"
+        WindowStartupLocation="CenterScreen">
+    <Grid>
+        <b:BlazorWebView x:Name="BlazorWebView"
+                         HostPage="wwwroot/index.html" />
+    </Grid>
+</Window>

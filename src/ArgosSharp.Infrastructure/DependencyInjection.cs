@@ -24,7 +24,9 @@ namespace ArgosSharp.Infrastructure
     {
         public static IServiceCollection AddInfrastructure(this IServiceCollection services, IConfiguration configuration)
         {
-            services.AddDbContext<ArgosDbContext>(options => options.UseNpgsql(DatabaseConfiguration.BuildConnectionString(configuration)));
+            services.AddDbContext<ArgosDbContext>(options =>
+                options.UseNpgsql(DatabaseConfiguration.BuildConnectionString(configuration)));
+
             services.AddSingleton<IMinioClient>(_ =>
             {
                 return new MinioClient()
@@ -34,6 +36,24 @@ namespace ArgosSharp.Infrastructure
                     .Build();
             });
 
+            return services.AddLocalAdapters();
+        }
+
+        /// <summary>
+        /// Composes Infrastructure for the local-first desktop host. No external
+        /// services (PostgreSQL, MinIO, .env) are required.
+        /// </summary>
+        public static IServiceCollection AddLocalInfrastructure(this IServiceCollection services, string connectionString)
+        {
+            ArgumentException.ThrowIfNullOrWhiteSpace(connectionString);
+
+            services.AddDbContext<ArgosDbContext>(options => options.UseSqlite(connectionString));
+
+            return services.AddLocalAdapters();
+        }
+
+        private static IServiceCollection AddLocalAdapters(this IServiceCollection services)
+        {
             services.AddScoped<IHttpFetcher, HttpClientFetcher>();
             services.AddScoped<IHtmlParser, AngleSharpHtmlParser>();
 

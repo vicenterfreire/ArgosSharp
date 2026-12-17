@@ -1,17 +1,25 @@
 # Contexto atual
 
-> Atualizado em 2026-12-15. Registro factual para handoff entre sessões/dev/IA.
+> Atualizado em 2026-12-17. Registro factual para handoff entre sessões/dev/IA.
 
 ## Estado verificado
 
-- **FATO:** `dotnet build ArgosSharp.slnx` compila (último registro da sessão: 0 erros, 0 warnings).
-- **FATO:** `dotnet test ArgosSharp.slnx` passou (último registro consolidado: 104 testes — Domain 30, Application 15, API 22, Infrastructure 37; após ajustes de testes na sessão: 109 passando). 
+- **FATO:** `dotnet build ArgosSharp.slnx` compila (0 erros; 6 avisos `NU1510` preexistentes em Domain/Application).
+- **FATO:** `dotnet test ArgosSharp.slnx` passou: 120 testes (Domain 30, Application 15, Infrastructure 42, API 27, Desktop 6).
+- **FATO:** Smoke do host desktop: `Host.CreateApplicationBuilder` + `ConfigureDesktop()` iniciou/parou, `EnsureCreated()` criou o SQLite local, `LocalJobWorker` executou sem erro e a janela WPF/BlazorWebView renderizou (captura de tela).
+- **FATO:** Smoke de `IDesktopFacade`: listou 3 sources e criou/listou 1 job no SQLite local. O DB usado no smoke foi removido ao final; a aplicação recria o schema na próxima execução.
 - **FATO:** Stryker executado em 2026-12-15 (`dotnet-stryker -- --solution ArgosSharp.slnx --concurrency 4`). Score **29,11%** (killed 126, survived 32, timeout 5, compile error 28, no coverage 287, ignored 83; 163 testados de 561). Relatório: `StrykerOutput/2026-12-15.02-09-45/reports/mutation-report.html`.
 - **FATO:** `JobPosting`/`IndeedScraper` existem no código, mas estão fora do MVP (apenas `JobType.NewsArticles`).
 - **DESCONHECIDO:** Execução ponta a ponta contra PostgreSQL/MinIO real não validada neste ambiente (migrations não aplicadas/execução não exercitada contra banco real na sessão).
 
 ## Última alteração (sessão)
 
+- **FATO (código):** Epic 2 / E2-S5 — novo projeto `src/ArgosSharp.Desktop` (Blazor Hybrid/WPF) chamando Application diretamente via `IDesktopFacade`, sem HTTP, Postgres, MinIO ou `.env`.
+- **FATO (código):** `AddApplicationCore()` separa os serviços da Application do `JobWorker` padrão; a API continua usando `AddApplication()` inalterado.
+- **FATO (código):** `AddLocalInfrastructure()` registra `ArgosDbContext` com SQLite e reusa repositórios/scrapers/exporters/`FileSystemStorage`; `AddInfrastructure()` (API) permanece com Npgsql + MinIO client.
+- **FATO (código):** `LocalJobExecutionQueue` usa o DB como fila durável (claim de `Enqueued` com 2 consumidores) e recupera `Processing` órfão como `Failed`; `LocalBootstrapper` roda `EnsureCreated()` e cria diretórios locais.
+- **FATO (código):** `LocalAppPaths` resolve `%LocalAppData%\ArgosSharp\data\argos.db`, `artifacts\` e `logs\`, com validação de traversal; logger em arquivo instalado no host local.
+- **FATO (código):** UI `Main.razor`: criar job, executar, listar jobs/execuções/artefatos, exibir erro, abrir pasta de artefatos e polling de status.
 - **FATO (código):** `CreateJobExecutionUseCase` captura falha de enfileiramento/persistência, marca execução como `Failed` e retorna a execução (não relança). *Impacto de contrato:* em falha de enfileiramento o controller passa a retornar `200 OK` com execução `Failed` (antes propagaria exceção/500) — confirmar semântica desejada.
 - **FATO (código):** `JobProcessorService` captura exceção de processamento, marca `Failed` e persiste (não relança).
 - **FATO (código):** Validação de `Sources` contra scrapers registrados por `JobType` via `IScraperContext.IsKnowSource(source, jobType)`; `CreateJobValidator` aplica quando `IScraperContext` é injetado (opcional).
@@ -26,7 +34,11 @@
 - Validar runtime real: Postgres/MinIO (Podman), aplicar migrations, `POST /Jobs` (201), `GET /Jobs/{id}` (200/404), `POST /JobExecution` e comportamento de falha.
 - Revisar sobreviventes/no-coverage do Stryker e adicionar testes de valor (ex.: `CreateJobExecutionUseCase`, `ScraperContext.IsKnowSource`, casos de scrapers/mapper onde fizer sentido).
 - Confirmar semântica de resposta quando enfileiramento falha (200 com `Failed` vs erro HTTP).
-- Epic 2 (desktop local-first): spec/plan/tasks/acceptance criada em `docs/specs/features/002-desktop-local-first/` (rascunho). Confirmados: AppData `ArgosSharp`, storage path relativo, worker no mesmo processo com 2 consumers fixos, instalador, migrations dual-provider opção A (separadas por provider). Pendente: formato do instalador e organização exata das migrations por provider (S3/S6).
+- Epic 2 (desktop local-first): spec/plan/tasks/acceptance em `docs/specs/features/002-desktop-local-first/`. Confirmados: AppData `ArgosSharp`, storage path relativo, worker no mesmo processo com 2 consumers fixos, instalador, migrations dual-provider opção A (separadas por provider).
+- **DIVERGÊNCIA (fato):** desktop usa `EnsureCreated()`; migrations SQLite separadas (opção A do plano) ainda não existem. `ArtifactsService` grava `executions/{jobExecutionId}/{fileName}`, enquanto o plano prevê `jobs/{jobId}/executions/{executionId}/...`.
+- Instalador do desktop (formato ainda não decidido) e empacotamento do runtime WebView2 pendentes (S3/S6).
+- Cobertura automatizada do desktop ainda limitada a `LocalAppPaths` e `LocalJobExecutionQueue`; host/facade/UI validados apenas por smoke manual.
+- PR #19 (E2-S2 storage local) aguardando revisão: pontos em aberto — DI global de `FileSystemStorage` e chave de artefato em `ArtifactsService`.
 - Migração .NET 10 / pacotes (planejada pelo desenvolvedor, após estabilização).
 
 ## Decisões ativas (resumo)

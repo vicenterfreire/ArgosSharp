@@ -15,6 +15,19 @@ namespace ArgosSharp.Application
     {
         public static IServiceCollection AddApplication(this IServiceCollection service)
         {
+            service.AddApplicationCore();
+            service.AddHostedService<JobWorker>();
+
+            return service;
+        }
+
+        /// <summary>
+        /// Registers Application services without the in-memory worker.
+        /// Hosts that need a different queue/worker (for example the desktop
+        /// durable queue) can compose their own hosted services on top of this.
+        /// </summary>
+        public static IServiceCollection AddApplicationCore(this IServiceCollection service)
+        {
             service.AddSingleton<IJobExecutionQueue, JobExecutionQueue>();
 
             service.AddScoped<IScraperContext, ScraperContext>();
@@ -26,8 +39,6 @@ namespace ArgosSharp.Application
             service.AddScoped<IGetJobUseCase, GetJobUseCase>();
 
             service.AddScoped<ICreateJobExecutionUseCase, CreateJobExecutionUseCase>();
-
-            service.AddHostedService<JobWorker>();
 
             return service;
         }
