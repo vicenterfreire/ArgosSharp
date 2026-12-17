@@ -24,7 +24,7 @@ namespace ArgosSharp.Infrastructure.UnitTests.Mapper
 
             parserMock.Setup(p => p.QueryText("html", selectors.Date)).Returns("25/12/2026");
             parserMock.Setup(p => p.QueryText("html", selectors.Title)).Returns("Title Test");
-            parserMock.Setup(p => p.QueryText("html", selectors.Link)).Returns("https://example.com");
+            parserMock.Setup(p => p.QueryAttribute("html", selectors.Link, selectors.LinkAttribute)).Returns("https://example.com");
             parserMock.Setup(p => p.QueryText("html", selectors.Abstract)).Returns("Summary");
 
             // Act
@@ -54,7 +54,7 @@ namespace ArgosSharp.Infrastructure.UnitTests.Mapper
 
             parserMock.Setup(p => p.QueryText("html", selectors.Date)).Returns("01/01/2026");
             parserMock.Setup(p => p.QueryText("html", selectors.Title)).Returns("Title");
-            parserMock.Setup(p => p.QueryText("html", selectors.Link)).Returns("Link");
+            parserMock.Setup(p => p.QueryAttribute("html", selectors.Link, selectors.LinkAttribute)).Returns("Link");
             parserMock.Setup(p => p.QueryText("html", selectors.Abstract)).Returns((string?)null);
 
             // Act

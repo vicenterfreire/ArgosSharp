@@ -77,12 +77,15 @@ namespace ArgosSharp.Infrastructure.UnitTests.Strategies.Scrapers
                     return selector switch
                     {
                         var s when s.Contains("created-at") => "01/01/2024",
-                        var s when s.Contains("a::text") => "Title test",
-                        var s when s.Contains("href") => "http://link.com",
+                        var s when s.Contains(" > a") => "Title test",
                         var s when s.Contains("news-text") => "Summary",
                         _ => null
                     };
                 });
+
+            _parserMock
+                .Setup(x => x.QueryAttribute(newsItem, It.IsAny<string>(), It.IsAny<string>()))
+                .Returns("http://link.com");
         }
 
         [Test]
@@ -186,6 +189,10 @@ namespace ArgosSharp.Infrastructure.UnitTests.Strategies.Scrapers
                     return selector.Contains("created-at") ? "01/01/2024" : null;
                 });
 
+            _parserMock
+                .Setup(x => x.QueryAttribute(NewsHtml, It.IsAny<string>(), It.IsAny<string>()))
+                .Returns((string?)null);
+
             // Act
             var result = await _scraper.ProcessScraperAsync("test", 1);
 
@@ -205,6 +212,10 @@ namespace ArgosSharp.Infrastructure.UnitTests.Strategies.Scrapers
             _parserMock
                 .Setup(x => x.QueryText(NewsHtml, It.IsAny<string>()))
                 .Returns("invalid-date");
+
+            _parserMock
+                .Setup(x => x.QueryAttribute(NewsHtml, It.IsAny<string>(), It.IsAny<string>()))
+                .Returns((string?)null);
 
             // Act
             Func<Task> act = () => _scraper.ProcessScraperAsync("test", 1);

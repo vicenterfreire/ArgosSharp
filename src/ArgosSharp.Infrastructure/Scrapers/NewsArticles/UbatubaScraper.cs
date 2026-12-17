@@ -20,10 +20,11 @@ namespace ArgosSharp.Infrastructure.Scrapers.NewsArticles
         {
             Pagination = "ul[class*='pagenavi'] > li",
             News = "ul[class*='blog-items'] div[class*='search-item-content']",
-            Title = "h3 > a::text()",
-            Link = "h3 > a::attr(href)",
-            Abstract = "div[class*='excerpt']::text()",
-            Date = "time::text()"
+            Title = "h3 > a",
+            Link = "h3 > a",
+            LinkAttribute = "href",
+            Abstract = "div[class*='excerpt']",
+            Date = "time"
         };
 
         public async Task<List<NewsArticle>> ProcessScraperAsync(string searchTerm, int depth)

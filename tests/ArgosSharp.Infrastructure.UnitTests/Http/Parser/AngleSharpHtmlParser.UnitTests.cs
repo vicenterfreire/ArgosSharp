@@ -77,5 +77,41 @@ namespace ArgosSharp.Infrastructure.UnitTests.Http.Parser
             // Assert
             result.Should().Be("Hello");
         }
+
+        [Test]
+        public void QueryText_WhenSelectorIsEmpty_ReturnsNull()
+        {
+            var result = _htmlParser.QueryText("<p>text</p>", string.Empty);
+
+            result.Should().BeNull();
+        }
+
+        [Test]
+        public void QueryTexts_WhenSelectorIsEmpty_ReturnsEmpty()
+        {
+            var result = _htmlParser.QueryTexts("<p>text</p>", string.Empty);
+
+            result.Should().BeEmpty();
+        }
+
+        [Test]
+        public void QueryAttribute_WhenValidSelector_ReturnsAttribute()
+        {
+            var html = "<a href='https://example.com'>Example</a>";
+
+            var result = _htmlParser.QueryAttribute(html, "a", "href");
+
+            result.Should().Be("https://example.com");
+        }
+
+        [Test]
+        public void QueryAttribute_WhenAttributeIsMissing_ReturnsNull()
+        {
+            var html = "<a>Example</a>";
+
+            var result = _htmlParser.QueryAttribute(html, "a", "href");
+
+            result.Should().BeNull();
+        }
     }
 }

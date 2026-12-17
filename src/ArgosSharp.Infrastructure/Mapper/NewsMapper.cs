@@ -30,7 +30,7 @@ namespace ArgosSharp.Infrastructure.Mapper
                 title: parser.QueryText(html, selectors.Title) ?? "No title",
                 dateTime: date,
                 year: date.Year,
-                link: parser.QueryText(html, selectors.Link) ?? "No link",
+                link: parser.QueryAttribute(html, selectors.Link, selectors.LinkAttribute) ?? "No link",
                 @abstract: parser.QueryText(html, selectors.Abstract) ?? "",
                 source: source
             );

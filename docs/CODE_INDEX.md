@@ -80,7 +80,7 @@
 - Storage: `Storage/FileSystemStorage.cs` (registrado em ambos os hosts; raiz em `%LocalAppData%\ArgosSharp\artifacts`); `Storage/ArtifactStorage.cs` (MinIO; existe, não registrado no DI atual)
 - Scrapers: `Scrapers/NewsArticles/{Caraguatatuba,SaoSebastiao,Ubatuba}Scraper.cs`; `Scrapers/JobPostings/IndeedScraper.cs` (fora do MVP)
 - Exporters: `CSVResultExporter`, `JsonResultExporter`
-- HTTP/parse: `Http/Fetcher/HttpClientFetcher.cs`, `Http/Parser/AngleSharpHtmlParser.cs`
+- HTTP/parse: `Http/Fetcher/HttpClientFetcher.cs`, `Http/Parser/AngleSharpHtmlParser.cs` (`QueryText`, `QueryTexts` e `QueryAttribute`; seletores vazios retornam sem consultar o AngleSharp)
 - Mapeadores auxiliares: `Mapper/NewsMapper.cs`, `Mapper/JobPostingsMapper.cs`, `Extractor/PaginationExtractor.cs`
 
 ## Testes
