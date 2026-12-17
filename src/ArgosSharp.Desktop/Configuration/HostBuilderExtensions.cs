@@ -27,6 +27,10 @@ public static class HostBuilderExtensions
         builder.Services.AddSingleton<ILocalAppPaths>(paths);
         builder.Services.AddHttpClient();
 
+        // Required by BlazorWebView: registers JS interop, navigation and
+        // static web assets services used by wwwroot/_framework/blazor.webview.js.
+        builder.Services.AddWpfBlazorWebView();
+
         var connectionString = $"Data Source={paths.DatabasePath}";
         builder.Services.AddLocalInfrastructure(connectionString);
         builder.Services.AddDomain();

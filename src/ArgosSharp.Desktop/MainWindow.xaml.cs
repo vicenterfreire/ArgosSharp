@@ -9,9 +9,12 @@ namespace ArgosSharp.Desktop;
 /// </summary>
 public partial class MainWindow : Window
 {
-    public MainWindow(IDesktopFacade facade)
+    public MainWindow(IDesktopFacade facade, IServiceProvider services)
     {
         InitializeComponent();
+
+        // BlazorWebView requires the host's service provider to start Razor components.
+        BlazorWebView!.Services = services;
 
         var rootComponent = new RootComponent
         {
@@ -23,6 +26,6 @@ public partial class MainWindow : Window
             ["Facade"] = facade
         };
 
-        BlazorWebView!.RootComponents.Add(rootComponent);
+        BlazorWebView.RootComponents.Add(rootComponent);
     }
 }

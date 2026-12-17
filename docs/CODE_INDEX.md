@@ -19,7 +19,7 @@
 - `src/ArgosSharp.Infrastructure/DependencyInjection.cs` — `AddInfrastructure()` usa Npgsql + cliente MinIO; `AddLocalInfrastructure()` usa SQLite sem MinIO/.env. Ambos compartilham repositórios, `IArtifactStorage` (`FileSystemStorage`), scrapers, `IHttpFetcher`/`IHtmlParser` e exporters.
 - `src/ArgosSharp.Domain/DependencyInjection.cs` — fábricas de domínio.
 - `src/ArgosSharp.Desktop/App.xaml.cs` — host Windows (`Host.CreateApplicationBuilder` + `ConfigureDesktop()`); chama `StartAsync()` antes de mostrar a janela.
-- `src/ArgosSharp.Desktop/Configuration/HostBuilderExtensions.cs` — composição local: `AddLocalInfrastructure()`, `AddDomain()`, `AddApplicationCore()`, fila durável (substitui o `Channel`), `LocalBootstrapper`, `LocalJobWorker`, `IDesktopFacade` e logger em arquivo.
+- `src/ArgosSharp.Desktop/Configuration/HostBuilderExtensions.cs` — composição local: `AddLocalInfrastructure()`, `AddDomain()`, `AddApplicationCore()`, `AddWpfBlazorWebView()`, fila durável (substitui o `Channel`), `LocalBootstrapper`, `LocalJobWorker`, `IDesktopFacade` e logger em arquivo.
 
 ## API (controllers)
 
@@ -32,7 +32,7 @@
 
 ## Desktop (Blazor Hybrid / WPF)
 
-- `src/ArgosSharp.Desktop/MainWindow.xaml.cs` — hospeda `Main.razor` em `BlazorWebView` (`#app`); injeta `IDesktopFacade` como parâmetro do componente.
+- `src/ArgosSharp.Desktop/MainWindow.xaml.cs` — hospeda `Main.razor` em `BlazorWebView` (`#app`); atribui `BlazorWebView.Services` ao provider do host e injeta `IDesktopFacade` como parâmetro do componente.
 - `src/ArgosSharp.Desktop/Main.razor` — cria jobs, inicia execuções, lista jobs/execuções/artefatos, mostra erro e abre a pasta de artefatos; polling leve enquanto há execuções ativas.
 - `src/ArgosSharp.Desktop/Shared/IDesktopFacade.cs` — fronteira da UI; a UI não acessa `DbContext`, repositórios ou infraestrutura diretamente.
 - `src/ArgosSharp.Desktop/Services/DesktopFacade.cs` — chama os casos de uso da Application e monta os view models da UI.
