@@ -32,6 +32,7 @@
 - **FATO (código):** `ValueComparer` de `Sources` (null-safe, sequência) aplicado em `JobConfiguration` e `JobExecutionConfiguration`.
 - **FATO (testes):** testes adicionados/ajustados para `JobProcessorService` (status/timestamps), `JobsController` (404), `CreateJobValidator` (JobType/Priority inválidos, source vazia/não registrada/registrada).
 - **FATO (docs):** documentação consolidada em `docs/`; `specs/` e `knowledge-base/` movidos para dentro de `docs/`; diagramas/rascunhos arquivados.
+- **FATO (docs):** `docs/index.md` é o manual do usuário final do desktop (primeiro uso, criação/execução de jobs, artefatos, caminhos locais e solução de problemas); `docs/CODE_INDEX.md` continua como índice técnico.
 
 ## Pendências conhecidas
 
