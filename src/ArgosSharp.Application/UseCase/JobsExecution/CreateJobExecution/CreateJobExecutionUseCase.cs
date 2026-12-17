@@ -14,12 +14,21 @@ namespace ArgosSharp.Application.UseCase.JobsExecution.CreateJobExecution
     {
         public async Task<JobExecution> CreateJobExecution(CreateJobExecutionRequest createJobExecutionRequest)
         {
-            var execution = jobExecutionFactory.Create(createJobExecutionRequest.JobId, createJobExecutionRequest.Parameters);
+            var execution = jobExecutionFactory.Create(createJobExecutionRequest.JobId,
+                createJobExecutionRequest.Parameters);
             await jobExecutionRepository.AddAsync(execution);
-            await jobQueue.EnqueueAsync(execution);
             
-            execution.Enqueued();
-            await jobExecutionRepository.UpdateAsync(execution);
+            try
+            {
+                await jobQueue.EnqueueAsync(execution);
+                execution.Enqueued();
+                await jobExecutionRepository.UpdateAsync(execution);
+            }
+            catch (Exception ex)
+            {
+                execution.FailProcessing(ex.Message);
+                await jobExecutionRepository.UpdateAsync(execution);
+            }
             
             return execution;
         }

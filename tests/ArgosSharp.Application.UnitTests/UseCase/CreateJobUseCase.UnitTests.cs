@@ -29,19 +29,36 @@ public class CreateJobUseCaseTests
     public async Task CreateJob_WhenRequestIsValid_ShouldPersistAndReturnCreatedJob()
     {
         // Arrange
-        var parameters = new JobParameters("python", ["caraguatatuba"], 1);
-        var request = new CreateJobRequest
+        var request = new JobRequest
         {
             Name = "Python jobs",
             JobType = JobType.NewsArticles,
-            Parameters = parameters,
+            Parameters = new JobParametersDto
+            {
+                Query = "python",
+                Sources = ["caraguatatuba"],
+                Depth = 1
+            },
             Priority = JobPriority.High,
             Enabled = true
         };
-        var expectedJob = new Job(request.Name, request.JobType, request.Parameters, request.Priority, request.Enabled);
+        var expectedJob = new Job(
+            request.Name,
+            request.JobType,
+            new JobParameters(request.Parameters.Query, request.Parameters.Sources, request.Parameters.Depth),
+            request.Priority,
+            request.Enabled);
 
         _jobFactory
-            .Setup(x => x.Create(request.Name, request.JobType, request.Parameters, request.Priority, request.Enabled))
+            .Setup(x => x.Create(
+                request.Name,
+                request.JobType,
+                It.Is<JobParameters>(p =>
+                    p.Query == request.Parameters.Query
+                    && p.Depth == request.Parameters.Depth
+                    && p.Sources.SequenceEqual(request.Parameters.Sources)),
+                request.Priority,
+                request.Enabled))
             .Returns(expectedJob);
 
         _jobRepository
@@ -60,19 +77,33 @@ public class CreateJobUseCaseTests
     public async Task CreateJob_WhenRepositoryAddFails_ShouldPropagateException()
     {
         // Arrange
-        var parameters = new JobParameters("python", ["caraguatatuba"], 1);
-        var request = new CreateJobRequest
+        var request = new JobRequest
         {
             Name = "Python jobs",
             JobType = JobType.NewsArticles,
-            Parameters = parameters,
+            Parameters = new JobParametersDto
+            {
+                Query = "python",
+                Sources = ["caraguatatuba"],
+                Depth = 1
+            },
             Priority = JobPriority.High,
             Enabled = true
         };
-        var job = new Job(request.Name, request.JobType, request.Parameters, request.Priority, request.Enabled);
+        var job = new Job(
+            request.Name,
+            request.JobType,
+            new JobParameters(request.Parameters.Query, request.Parameters.Sources, request.Parameters.Depth),
+            request.Priority,
+            request.Enabled);
 
         _jobFactory
-            .Setup(x => x.Create(request.Name, request.JobType, request.Parameters, request.Priority, request.Enabled))
+            .Setup(x => x.Create(
+                request.Name,
+                request.JobType,
+                It.IsAny<JobParameters>(),
+                request.Priority,
+                request.Enabled))
             .Returns(job);
 
         _jobRepository

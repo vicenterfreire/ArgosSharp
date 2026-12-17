@@ -19,17 +19,28 @@ namespace ArgosSharp.Application.Services.JobProcessor
         /// <inheritdoc cref="IJobProcessorService" />
         public async Task ProcessJobAsync(JobExecution jobExecution)
         {
-            jobExecution.StartProcessing();
-            await jobExecutionRepository.UpdateAsync(jobExecution);
+            try
+            {
+                jobExecution.StartProcessing();
+                await jobExecutionRepository.UpdateAsync(jobExecution);
 
-            var job = await jobRepository.GetAsync(jobExecution.JobId) ?? throw new InvalidOperationException("Job is null");
-            var result = await GetJobExecutionResult(job.JobType, jobExecution.Parameters) ?? throw new InvalidOperationException("Job execution result is null");
-            var export = await resultExportService.ExportAsync(result, ExportFormat.CSV);
+                var job = await jobRepository.GetAsync(jobExecution.JobId) ??
+                          throw new InvalidOperationException("Job is null");
+                var result = await GetJobExecutionResult(job.JobType, jobExecution.Parameters) ??
+                             throw new InvalidOperationException("Job execution result is null");
+                var export = await resultExportService.ExportAsync(result, ExportFormat.CSV);
 
-            await artifactsService.CreateAsync(jobExecution.Id, export.Content, export.FileName, export.ContentType, CancellationToken.None);
-            
-            jobExecution.CompleteProcessing();
-            await jobExecutionRepository.UpdateAsync(jobExecution);
+                await artifactsService.CreateAsync(jobExecution.Id, export.Content, export.FileName, export.ContentType,
+                    CancellationToken.None);
+
+                jobExecution.CompleteProcessing();
+                await jobExecutionRepository.UpdateAsync(jobExecution);
+            }
+            catch (Exception ex)
+            {
+                jobExecution.FailProcessing(ex.Message);
+                await jobExecutionRepository.UpdateAsync(jobExecution);
+            }
         }
 
         private async Task<JobExecutionResult?> GetJobExecutionResult(JobType jobType, JobParameters jobParameters)

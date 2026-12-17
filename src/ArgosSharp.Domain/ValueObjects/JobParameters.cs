@@ -2,8 +2,8 @@ namespace ArgosSharp.Domain.ValueObjects
 {
     public sealed class JobParameters
     {
-        public string Query { get; init; }
-        public IReadOnlyCollection<string> Sources { get; init; }
+        public string Query { get; init; } = null!;
+        public IReadOnlyCollection<string> Sources { get; init; } = null!;
         public int Depth { get; init; }
 
         private JobParameters() { }
@@ -15,7 +15,6 @@ namespace ArgosSharp.Domain.ValueObjects
             ArgumentNullException.ThrowIfNull(sources);
             ArgumentOutOfRangeException.ThrowIfZero(sources.Count, nameof(sources));
 
-            ArgumentNullException.ThrowIfNull(depth, nameof(depth));
             ArgumentOutOfRangeException.ThrowIfLessThan(depth, 1, nameof(depth));
 
             Query = query;

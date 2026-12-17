@@ -2,11 +2,11 @@
 {
     public class ScraperSelectors
     {
-        public string Date { get; init; }
-        public string Title { get; init; }
-        public string Link { get; init; }
-        public string Abstract { get; init; }
-        public string Pagination { get; init; }
-        public string News { get; init; }
+        public string Date { get; init; } = null!;
+        public string Title { get; init; } = null!;
+        public string Link { get; init; } = null!;
+        public string Abstract { get; init; } = null!;
+        public string Pagination { get; init; } = null!;
+        public string News { get; init; } = null!;
     }
 }

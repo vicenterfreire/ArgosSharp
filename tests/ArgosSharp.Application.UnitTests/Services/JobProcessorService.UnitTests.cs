@@ -41,8 +41,12 @@ public class JobProcessorServiceTests
             new("Title 2", DateTime.UtcNow, 2025, "https://example.com/2", "summary", "caraguatatuba")
         };
         var export = new ResultExport(new MemoryStream(new byte[] { 1, 2, 3 }), "results.csv", "text/csv", ".csv");
+        var persistedStatuses = new List<JobStatusEnum>();
 
-        _jobExecutionRepository.Setup(x => x.UpdateAsync(jobExecution)).Returns(Task.CompletedTask);
+        _jobExecutionRepository
+            .Setup(x => x.UpdateAsync(jobExecution))
+            .Callback<JobExecution>(je => persistedStatuses.Add(je.JobStatus))
+            .Returns(Task.CompletedTask);
         _jobRepository.Setup(x => x.GetAsync(job.Id)).ReturnsAsync(job);
         _scraperContext.Setup(x => x.GetNewsBySourceAsync(job.Parameters)).ReturnsAsync(newsArticles);
         _exportService.Setup(x => x.ExportAsync(It.IsAny<JobExecutionResult>(), ExportFormat.CSV)).ReturnsAsync(export);
@@ -55,13 +59,16 @@ public class JobProcessorServiceTests
 
         // Assert
         jobExecution.JobStatus.Should().Be(JobStatusEnum.Completed);
+        jobExecution.StartedAt.Should().NotBeNull();
+        jobExecution.FinishedAt.Should().NotBeNull();
+        persistedStatuses.Should().Equal(JobStatusEnum.Processing, JobStatusEnum.Completed);
         _jobExecutionRepository.Verify(x => x.UpdateAsync(jobExecution), Times.Exactly(2));
         _exportService.Verify(x => x.ExportAsync(It.Is<JobExecutionResult>(r => r.JobType == typeof(NewsArticle)), ExportFormat.CSV), Times.Once);
         _artifactsService.Verify(x => x.CreateAsync(jobExecution.Id, export.Content, export.FileName, export.ContentType, CancellationToken.None), Times.Once);
     }
 
     [Test]
-    public async Task ProcessJobAsync_WhenJobDoesNotExist_ShouldThrowInvalidOperationException()
+    public async Task ProcessJobAsync_WhenJobDoesNotExist_ShouldMarkExecutionAsFailed()
     {
         // Arrange
         var job = new Job("News job", JobType.NewsArticles, new JobParameters("python", ["caraguatatuba"], 1), JobPriority.Normal, true);
@@ -73,9 +80,14 @@ public class JobProcessorServiceTests
         var sut = new JobProcessorService(_jobExecutionRepository.Object, _scraperContext.Object, _jobRepository.Object, _exportService.Object, _artifactsService.Object);
 
         // Act
-        Func<Task> act = () => sut.ProcessJobAsync(jobExecution);
+        await sut.ProcessJobAsync(jobExecution);
 
         // Assert
-        await act.Should().ThrowAsync<InvalidOperationException>().WithMessage("Job is null");
+        jobExecution.JobStatus.Should().Be(JobStatusEnum.Failed);
+        jobExecution.Error.Should().Be("Job is null");
+        jobExecution.FinishedAt.Should().NotBeNull();
+        _jobExecutionRepository.Verify(x => x.UpdateAsync(jobExecution), Times.Exactly(2));
+        _exportService.Verify(x => x.ExportAsync(It.IsAny<JobExecutionResult>(), It.IsAny<ExportFormat>()), Times.Never);
+        _artifactsService.Verify(x => x.CreateAsync(It.IsAny<int>(), It.IsAny<Stream>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<CancellationToken>()), Times.Never);
     }
 }

@@ -2,6 +2,7 @@
 using ArgosSharp.Application.Interfaces.Repositories;
 using ArgosSharp.Domain.Entity;
 using ArgosSharp.Domain.Factories.JobFactory;
+using ArgosSharp.Domain.ValueObjects;
 
 namespace ArgosSharp.Application.UseCase.Jobs.CreateJob
 {
@@ -11,15 +12,15 @@ namespace ArgosSharp.Application.UseCase.Jobs.CreateJob
     ) : ICreateJobUseCase
     {
         /// <inheritdoc cref="ICreateJobUseCase"/>
-        public async Task<Job> CreateJob(CreateJobRequest createJobRequest)
+        public async Task<Job> CreateJob(JobRequest jobRequest)
         {
             // Criar Job
             var job = jobFactory.Create(
-                createJobRequest.Name,
-                createJobRequest.JobType,
-                createJobRequest.Parameters,
-                createJobRequest.Priority,
-                createJobRequest.Enabled
+                jobRequest.Name,
+                jobRequest.JobType,
+                new JobParameters(jobRequest.Parameters.Query, jobRequest.Parameters.Sources, jobRequest.Parameters.Depth),
+                jobRequest.Priority,
+                jobRequest.Enabled
             );
             // Persistir Job
             await jobRepository.AddAsync(job);

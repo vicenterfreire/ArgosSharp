@@ -373,6 +373,7 @@ results. Job owns configuration, while execution owns volatile runtime state.
 mapping, JSON compatibility, complete invariants, cancellation, retry policy
 parameters, result deduplication, and the canonical supported-source vocabulary.
 
-These remaining unknowns are tracked in
-[`../architecture/open-questions.md`](../architecture/open-questions.md) and in
-the draft feature specification.
+This model is intentionally incomplete. Historical open questions were archived in
+[`../_archive/open-questions.md`](../_archive/open-questions.md). Active feature context lives in
+[`../specs/features/001-job-execution-separation/spec.md`](../specs/features/001-job-execution-separation/spec.md) and confirmed decisions in
+[`../decisions/README.md`](../decisions/README.md).

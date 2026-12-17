@@ -24,9 +24,16 @@ public class JobWorkerTests
         var scopeFactory = new Mock<IServiceScopeFactory>(MockBehavior.Strict);
         var processed = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
 
-        queue.SetupSequence(x => x.DequeueAsync(It.IsAny<CancellationToken>()))
-            .ReturnsAsync(jobExecution)
-            .Returns(new TaskCompletionSource<JobExecution>().Task);
+        var dequeues = 0;
+        queue.Setup(x => x.DequeueAsync(It.IsAny<CancellationToken>()))
+            .Returns<CancellationToken>(async cancellationToken =>
+            {
+                if (Interlocked.Increment(ref dequeues) == 1)
+                    return jobExecution;
+
+                await Task.Delay(Timeout.Infinite, cancellationToken);
+                return jobExecution;
+            });
         processor.Setup(x => x.ProcessJobAsync(jobExecution)).Returns(Task.CompletedTask).Callback(() => processed.SetResult());
         serviceProvider.Setup(x => x.GetService(typeof(IJobProcessorService))).Returns(processor.Object);
         scope.SetupGet(x => x.ServiceProvider).Returns(serviceProvider.Object);

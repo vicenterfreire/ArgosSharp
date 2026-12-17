@@ -367,6 +367,7 @@ coverage
 /api
 /_site
 **/*/.env
+/.env
 *.db
 *.db-shm
 *.db-wal

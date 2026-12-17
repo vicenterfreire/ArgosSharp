@@ -4,10 +4,10 @@ namespace ArgosSharp.Domain.Entity
     {
         public int Id { get; set; }
         public int JobExecutionId { get; set; }
-        public string FileName { get; set; }
-        public string ContentType { get; set; }
+        public string FileName { get; set; } = null!;
+        public string ContentType { get; set; } = null!;
         public long Size { get; set; }
-        public string StoragePath { get; set; }
+        public string StoragePath { get; set; } = null!;
 
         private Artifact() { }
 

@@ -1,0 +1,94 @@
+classDiagram
+    direction LR
+
+    class Job {
+        +int Id
+        +string Name
+        +JobType JobType
+        +JobParameters Parameters
+        +JobPriority Priority
+        +DateTime CreatedAt
+        +DateTime UpdatedAt
+        +ChangeName(name)
+        +ChangeJobType(jobType)
+        +ChangeParameters(parameters)
+        +ChangePriority(priority)
+        +Touch()
+    }
+
+    class JobExecution {
+        +int Id
+        +int JobId
+        +JobStatusEnum JobStatus
+        +int Attempt
+        +JobParameters Parameters
+        +DateTime CreatedAt
+        +DateTime? QueuedAt
+        +DateTime? StartedAt
+        +DateTime? FinishedAt
+        +string? Error
+        +StartProcessing(workerId?)
+        +CompleteProcessing()
+        +FailProcessing(message)
+    }
+
+    class Artifact {
+        +int Id
+        +int JobExecutionId
+        +string FileName
+        +string ContentType
+        +long Size
+        +string StoragePath
+        +DateTime CreatedAt
+    }
+
+    class JobParameters {
+        +string Query
+        +List~string~ Sources
+        +int Depth
+    }
+
+    class JobType {
+        <<enumeration>>
+        NewsArticles
+        JobPosting
+    }
+
+    class JobPriority {
+        <<enumeration>>
+        Low
+        Normal
+        High
+    }
+
+    class JobStatusEnum {
+        <<enumeration>>
+        Created
+        Enqueued
+        Processing
+        Completed
+        Failed
+    }
+
+    class IArtifactStorage {
+        <<interface>>
+        +CreateAsync(...)
+    }
+
+    class IJobExecutionQueue {
+        <<interface>>
+        +Enqueue(execution)
+        +DequeueAsync(token)
+    }
+
+    Job *-- JobParameters
+    Job --> JobType
+    Job --> JobPriority
+    JobExecution --> JobStatusEnum
+    JobExecution *-- JobParameters
+    JobExecution ..> Job : JobId
+    Artifact ..> JobExecution : JobExecutionId
+
+    note for Job "Atual (código): sem Enabled/JobHash; JobType imutável em update via regra de negócio"
+    note for JobExecution "Atual (código): fila em memória; sem workerId persistido"
+    note for Artifact "Atual (código): StoragePath armazena key/path retornado pelo storage"

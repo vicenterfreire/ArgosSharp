@@ -2,7 +2,6 @@
 
 namespace ArgosSharp.Application.Services.JobExecutionQueue
 {
-    [Obsolete("Use SQSQueue instead.")]
     public interface IJobExecutionQueue
     {
         /// <summary>
@@ -17,7 +16,7 @@ namespace ArgosSharp.Application.Services.JobExecutionQueue
         /// cancellation token is triggered.
         /// </summary>
         /// <param name="cancellationToken">Token to observe while waiting for a job.</param>
-        /// <returns>A task that represents the asynchronous dequeue operation returning the next <see cref="Job"/>.</returns>
+        /// <returns>A task that represents the asynchronous dequeue operation returning the next <see cref="JobExecution"/>.</returns>
         Task<JobExecution> DequeueAsync(CancellationToken cancellationToken);
     }
 }

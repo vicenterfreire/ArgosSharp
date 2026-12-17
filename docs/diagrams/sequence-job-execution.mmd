@@ -1,0 +1,45 @@
+sequenceDiagram
+    autonumber
+    actor Client
+    participant API as API (Jobs/JobExecution Controllers)
+    participant App as Application (UseCases/Services)
+    participant Queue as JobExecutionQueue (Channel, memória)
+    participant Worker as JobWorker
+    participant Scraper as ScraperContext + Scraper
+    participant Export as ExportService
+    participant Storage as IArtifactStorage (MinIO/ArtifactStorage)
+    participant DB as Repositórios/EF Core
+
+    Client->>API: POST /Jobs
+    API->>App: CreateJobUseCase
+    App->>DB: IJobRepository.AddAsync(Job)
+    DB-->>API: Job
+    API-->>Client: 201 Created (JobResponse)
+
+    Client->>API: POST /JobExecution { jobId, parameters }
+    API->>App: CreateJobExecutionUseCase
+    App->>DB: IJobExecutionRepository.AddAsync(JobExecution Created)
+    App->>Queue: Enqueue(JobExecution)
+    alt enqueue ok
+        App->>DB: UpdateAsync(status = Enqueued)
+        App-->>API: JobExecution
+        API-->>Client: 200 OK (JobExecution)
+    else enqueue/update falha
+        App->>DB: UpdateAsync(status = Failed, Error)
+        App-->>API: JobExecution (Failed)
+        API-->>Client: 200 OK (JobExecution Failed)
+    end
+
+    Worker->>Queue: DequeueAsync
+    Queue-->>Worker: JobExecution
+    Worker->>App: JobProcessorService.ProcessJobAsync
+    App->>DB: UpdateAsync(Processing)
+    App->>DB: GetAsync(Job)
+    App->>Scraper: GetNewsBySourceAsync(parameters)
+    Scraper-->>App: NewsArticle[]
+    App->>Export: ExportAsync(CSV)
+    App->>Storage: CreateAsync(bytes)
+    Storage-->>App: ArtifactStorageResult
+    App->>DB: AddAsync(Artifact metadata)
+    App->>DB: UpdateAsync(Completed)
+    note over Worker,DB: Em exceção: marca Failed e persiste; não relança
