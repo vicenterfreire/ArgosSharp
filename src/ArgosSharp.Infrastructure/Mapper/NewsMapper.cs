@@ -1,10 +1,11 @@
 ﻿using ArgosSharp.Application.Interfaces.Parser;
 using ArgosSharp.Domain.ValueObjects;
 using System.Globalization;
+using System.Text.RegularExpressions;
 
 namespace ArgosSharp.Infrastructure.Mapper
 {
-    public static class NewsMapper
+    public static partial class NewsMapper
     {
         /// <summary>
         /// Maps HTML content to a News object by extracting relevant fields using the provided
@@ -25,15 +26,19 @@ namespace ArgosSharp.Infrastructure.Mapper
             )
         {
             var rawDate = parser.QueryText(html, selectors.Date);
-            DateTime.TryParseExact(rawDate, "dd/MM/yyyy", CultureInfo.InvariantCulture, DateTimeStyles.None, out var date);
+            var dateMatch = DatePattern().Match(rawDate ?? string.Empty);
+            DateTime.TryParseExact(dateMatch.Value, "dd/MM/yyyy", CultureInfo.InvariantCulture, DateTimeStyles.None, out var date);
             return new NewsArticle(
                 title: parser.QueryText(html, selectors.Title) ?? "No title",
                 dateTime: date,
                 year: date.Year,
-                link: parser.QueryText(html, selectors.Link) ?? "No link",
+                link: parser.QueryAttribute(html, selectors.Link, selectors.LinkAttribute) ?? "No link",
                 @abstract: parser.QueryText(html, selectors.Abstract) ?? "",
                 source: source
             );
         }
+
+        [GeneratedRegex(@"\d{2}/\d{2}/\d{4}")]
+        private static partial Regex DatePattern();
     }
 }

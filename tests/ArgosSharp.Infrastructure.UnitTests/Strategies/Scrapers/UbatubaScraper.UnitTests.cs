@@ -64,7 +64,7 @@ namespace ArgosSharp.Infrastructure.UnitTests.Strategies.Scrapers
         private void SetupNews(params string[] news)
         {
             _parserMock
-                .Setup(x => x.QueryTexts(Html, It.Is<string>(s => s.Contains("blog-items"))))
+                .Setup(x => x.QueryHtmls(Html, It.Is<string>(s => s.Contains("blog-items"))))
                 .Returns(news.ToList());
         }
 
@@ -77,12 +77,15 @@ namespace ArgosSharp.Infrastructure.UnitTests.Strategies.Scrapers
                     return selector switch
                     {
                         var s when s.Contains("time") => "01/01/2024",
-                        var s when s.Contains("a::text") => "Title test",
-                        var s when s.Contains("href") => "http://link.com",
+                        var s when s.Contains(" > a") => "Title test",
                         var s when s.Contains("excerpt") => "Summary",
                         _ => null
                     };
                 });
+
+            _parserMock
+                .Setup(x => x.QueryAttribute(newsItem, It.IsAny<string>(), It.IsAny<string>()))
+                .Returns("http://link.com");
         }
 
         [Test]
@@ -182,6 +185,10 @@ namespace ArgosSharp.Infrastructure.UnitTests.Strategies.Scrapers
                 .Setup(x => x.QueryText(NewsHtml, It.IsAny<string>()))
                 .Returns((string _, string selector) => selector.Contains("time") ? "01/01/2024" : null);
 
+            _parserMock
+                .Setup(x => x.QueryAttribute(NewsHtml, It.IsAny<string>(), It.IsAny<string>()))
+                .Returns((string?)null);
+
             // Act
             var result = await _scraper.ProcessScraperAsync("test", 1);
 
@@ -201,6 +208,10 @@ namespace ArgosSharp.Infrastructure.UnitTests.Strategies.Scrapers
             _parserMock
                 .Setup(x => x.QueryText(NewsHtml, It.IsAny<string>()))
                 .Returns("invalid-date");
+
+            _parserMock
+                .Setup(x => x.QueryAttribute(NewsHtml, It.IsAny<string>(), It.IsAny<string>()))
+                .Returns((string?)null);
 
             // Act
             Func<Task> act = () => _scraper.ProcessScraperAsync("test", 1);

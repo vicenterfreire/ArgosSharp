@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net11.0-windows10.0.17763.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latestmajor</LangVersion>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>ArgosSharp.Desktop</RootNamespace>
+    <AssemblyName>ArgosSharp.Desktop</AssemblyName>
+    <ApplicationIcon>Assets\argossharp.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebView.Wpf" Version="11.0.0" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="11.0.1" />
+    <PackageReference Include="Microsoft.Extensions.Http" Version="11.0.1" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="11.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\argossharp.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ArgosSharp.Application\ArgosSharp.Application.csproj" />
+    <ProjectReference Include="..\ArgosSharp.Domain\ArgosSharp.Domain.csproj" />
+    <ProjectReference Include="..\ArgosSharp.Infrastructure\ArgosSharp.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

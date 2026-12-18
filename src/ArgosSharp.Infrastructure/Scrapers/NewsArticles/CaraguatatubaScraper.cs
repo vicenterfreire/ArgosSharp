@@ -17,10 +17,11 @@ namespace ArgosSharp.Infrastructure.Scrapers.NewsArticles
 
         private static readonly ScraperSelectors Selectors = new()
         {
-            Date = "span[class*='created-at']::text()",
-            Title = "h5 > a::text()",
-            Link = "h5 > a::attr(href)",
-            Abstract = "div[class*='news-text'] > p::text()",
+            Date = "span[class*='created-at']",
+            Title = "h5 > a",
+            Link = "h5 > a",
+            LinkAttribute = "href",
+            Abstract = "div[class*='news-text'] > p",
             Pagination = "ul[class*='pagination'] > li",
             News = "div[id*='latestNews'] > div[class*='row']"
         };
@@ -57,7 +58,7 @@ namespace ArgosSharp.Infrastructure.Scrapers.NewsArticles
 
         private List<string> GetNewsIfExists(string document)
         {
-            var news = parser.QueryTexts(document, Selectors.News).ToList();
+            var news = parser.QueryHtmls(document, Selectors.News).ToList();
 
             logger.LogInformation("Found {NewsCount} news", news.Count);
 
