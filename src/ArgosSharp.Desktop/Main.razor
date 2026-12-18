@@ -196,7 +196,7 @@
 
                 @if (!string.IsNullOrWhiteSpace(selectedExecution.Error))
                 {
-                    <pre class="error">@selectedExecution.Error</pre>
+                    <pre class="error">@Localizer.ResolveErrorMessage(selectedExecution.Error)</pre>
                 }
 
                 <h3 style="margin-top: 18px;">@Localizer.Get("Artifacts") (@selectedArtifacts.Count)</h3>
@@ -423,7 +423,7 @@
         }
         catch (Exception ex)
         {
-            errorMessage = ex.Message;
+            errorMessage = Localizer.ResolveErrorMessage(ex.Message);
         }
         finally
         {
