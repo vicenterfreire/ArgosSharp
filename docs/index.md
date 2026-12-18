@@ -50,7 +50,7 @@ Preencha o formulário **New job**:
 | **Name** | Nome amigável, por exemplo `Alertas de alagamento`. |
 | **Type** | Selecione `NewsArticles` (único tipo disponível nesta versão). |
 | **Search query** | Termo de busca, por exemplo `ambiental`. |
-| **Sources** | Marque uma ou mais fontes: `caraguatatuba`, `ubatuba` ou `sao_sebastiao`. |
+| **Sources** | Marque uma ou mais fontes: `caraguatatuba`, `ubatuba`, `sao_sebastiao` ou `sao_jose_dos_campos`. |
 | **Depth (pages)** | Quantidade máxima de páginas de paginação a consultar. Use `1` para testar rápido. |
 | **Priority** | `Low`, `Normal` ou `High`. Define a ordem de processamento; não altera o resultado. |
 | **Enabled** | Deixe marcado para que o job possa ser executado. |
