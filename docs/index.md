@@ -27,12 +27,6 @@ Ele **não exige** Docker, PostgreSQL, MinIO, `.env` ou qualquer serviço extern
 
 Não é preciso criar pastas ou editar arquivos manualmente.
 
-### Idioma
-
-No canto superior direito da janela há o seletor **Idioma / Language**. Escolha `Português` ou `English`; a tela muda imediatamente e a escolha é lembrada na próxima abertura. O idioma inicial é português.
-
-> Nesta versão, apenas a interface e as mensagens do aplicativo desktop são traduzidas. Textos de erro originados em regras de negócio mais profundas podem aparecer em português.
-
 ## 4. Tela principal
 
 A janela possui três áreas:

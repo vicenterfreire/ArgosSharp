@@ -45,16 +45,6 @@ body {
 .app-header h1 { margin: 0; font-size: 22px; letter-spacing: 0.2px; }
 .app-header p { margin: 6px 0 0; color: #d7e2ff; }
 
-.language-picker {
-    margin-left: auto;
-    min-width: 140px;
-    display: grid;
-    gap: 4px;
-    color: #d7e2ff;
-    font-size: 11px;
-}
-.language-picker select { padding: 6px 9px; font-size: 12px; }
-
 .app-main { padding: 24px 28px 32px; display: grid; gap: 20px; }
 
 .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }

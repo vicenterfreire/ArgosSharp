@@ -43,7 +43,6 @@ public static class HostBuilderExtensions
         builder.Services.AddSingleton<IJobExecutionQueue>(sp =>
             sp.GetRequiredService<ILocalJobExecutionQueue>());
 
-        builder.Services.AddSingleton<IDesktopLocalizer, DesktopLocalizer>();
         builder.Services.AddSingleton<IDesktopFacade, DesktopFacade>();
         builder.Services.AddSingleton<MainWindow>();
 

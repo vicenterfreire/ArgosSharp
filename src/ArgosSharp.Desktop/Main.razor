@@ -7,17 +7,8 @@
         <img class="brand-logo" src="logo.png" alt="ArgosSharp" />
         <div>
             <h1>ArgosSharp</h1>
-            <p>@Localizer.Get("App.Subtitle")</p>
+            <p>Local collection jobs, executions and artifacts — no external services required.</p>
         </div>
-        <label class="language-picker">
-            <span>@Localizer.Get("Language.Label")</span>
-            <select value="@Localizer.CurrentLanguage" @onchange="ChangeLanguageAsync" disabled="@busy">
-                @foreach (var language in Localizer.SupportedLanguages)
-                {
-                    <option value="@language.Code">@language.DisplayName</option>
-                }
-            </select>
-        </label>
     </header>
 
     <main class="app-main">
@@ -32,41 +23,41 @@
         }
 
         <div class="toolbar">
-            <h2>@Localizer.Get("Workspace")</h2>
+            <h2>Workspace</h2>
             <div>
-                <button class="btn secondary small" @onclick="RefreshAllAsync" disabled="@busy">@Localizer.Get("Refresh")</button>
+                <button class="btn secondary small" @onclick="RefreshAllAsync" disabled="@busy">Refresh</button>
             </div>
         </div>
 
         <div class="grid">
             <section class="card">
-                <h3>@Localizer.Get("NewJob")</h3>
+                <h3>New job</h3>
 
                 <EditForm Model="@form" OnValidSubmit="CreateJobAsync">
                     <div class="form-grid">
                         <label>
-                            @Localizer.Get("Form.Name")
-                            <input @bind="form.Name" disabled="@busy" placeholder="@(Localizer.Get("Form.Name.Placeholder"))" />
+                            Name
+                            <input @bind="form.Name" disabled="@busy" placeholder="Flood alerts — North coast" />
                         </label>
 
                         <label>
-                            @Localizer.Get("Form.Type")
+                            Type
                             <select @bind="form.JobType" disabled="@busy">
                                 <option value="NewsArticles">NewsArticles</option>
                             </select>
                         </label>
 
                         <label>
-                            @Localizer.Get("Form.SearchQuery")
-                            <input @bind="form.Query" disabled="@busy" placeholder="@(Localizer.Get("Form.SearchQuery.Placeholder"))" />
+                            Search query
+                            <input @bind="form.Query" disabled="@busy" placeholder="alagamento" />
                         </label>
 
                         <label>
-                            @Localizer.Get("Form.Sources")
+                            Sources
                             <div class="list-actions">
                                 @if (availableSources.Count == 0)
                                 {
-                                    <span class="path-note">@Localizer.Get("Form.NoSources")</span>
+                                    <span class="path-note">No registered sources.</span>
                                 }
                                 else
                                 {
@@ -86,36 +77,36 @@
                         </label>
 
                         <label>
-                            @Localizer.Get("Form.Depth")
+                            Depth (pages)
                             <input type="number" min="1" @bind="form.Depth" disabled="@busy" />
                         </label>
 
                         <label>
-                            @Localizer.Get("Form.Priority")
+                            Priority
                             <select @bind="form.Priority" disabled="@busy">
-                                <option value="Low">@Localizer.Get("Priority.Low")</option>
-                                <option value="Normal">@Localizer.Get("Priority.Normal")</option>
-                                <option value="High">@Localizer.Get("Priority.High")</option>
+                                <option value="Low">Low</option>
+                                <option value="Normal">Normal</option>
+                                <option value="High">High</option>
                             </select>
                         </label>
 
                         <label style="display: flex; align-items: center; gap: 8px;">
                             <input type="checkbox" style="width: auto;" @bind="form.Enabled" disabled="@busy" />
-                            @Localizer.Get("Form.Enabled")
+                            Enabled
                         </label>
 
-                        <button class="btn" type="submit" disabled="@busy">@Localizer.Get("Form.Create")</button>
+                        <button class="btn" type="submit" disabled="@busy">Create job</button>
                     </div>
                 </EditForm>
             </section>
 
             <div style="display: grid; gap: 20px;">
                 <section class="card">
-                    <h3>@Localizer.Get("Jobs") (@jobs.Count)</h3>
+                    <h3>Jobs (@jobs.Count)</h3>
 
                     @if (jobs.Count == 0)
                     {
-                        <div class="empty">@Localizer.Get("Jobs.Empty")</div>
+                        <div class="empty">No jobs yet. Create one to get started.</div>
                     }
                     else
                     {
@@ -125,18 +116,18 @@
                                 <div class="list-item @(job.Id == selectedJobId ? "selected" : "")" @key="job.Id">
                                     <div class="list-item-header">
                                         <span class="list-item-title">@job.Name</span>
-                                        <span class="badge neutral">@PriorityLabel(job.Priority)</span>
+                                        <span class="badge neutral">@job.Priority</span>
                                     </div>
                                     <div class="list-item-meta">
-                                        @Localizer.Get("Job.Meta", job.JobType, job.Sources.Count, job.Depth, job.CreatedAt)
+                                        @job.JobType · @job.Sources.Count source(s) · depth @job.Depth · @job.CreatedAt
                                     </div>
-                                    <div class="list-item-meta">@Localizer.Get("Job.Query", job.Query)</div>
+                                    <div class="list-item-meta">Query: @job.Query</div>
                                     <div class="list-actions">
                                         <button class="btn small" @onclick="() => StartExecutionAsync(job.Id)" disabled="@busy">
-                                            @Localizer.Get("Action.Run")
+                                            Run
                                         </button>
                                         <button class="btn secondary small" @onclick="() => SelectJobAsync(job.Id)" disabled="@busy">
-                                            @Localizer.Get("Action.Select")
+                                            Select
                                         </button>
                                     </div>
                                 </div>
@@ -146,11 +137,11 @@
                 </section>
 
                 <section class="card">
-                    <h3>@Localizer.Get("Executions") (@executions.Count)</h3>
+                    <h3>Executions (@executions.Count)</h3>
 
                     @if (executions.Count == 0)
                     {
-                        <div class="empty">@Localizer.Get("Executions.Empty")</div>
+                        <div class="empty">No executions yet.</div>
                     }
                     else
                     {
@@ -160,17 +151,17 @@
                                 <div class="list-item @(execution.Id == selectedExecutionId ? "selected" : "")" @key="execution.Id">
                                     <div class="list-item-header">
                                         <span class="list-item-title">#@execution.Id — @execution.JobName</span>
-                                        <span class="badge @StatusClass(execution.Status)">@StatusLabel(execution.Status)</span>
+                                        <span class="badge @StatusClass(execution.Status)">@execution.Status</span>
                                     </div>
                                     <div class="list-item-meta">
-                                        @Localizer.Get("Execution.Meta", execution.CreatedAt, execution.ArtifactCount)
+                                        Created @execution.CreatedAt · @execution.ArtifactCount artifact(s)
                                     </div>
                                     <div class="list-actions">
                                         <button class="btn secondary small" @onclick="() => SelectExecutionAsync(execution.Id)" disabled="@busy">
-                                            @Localizer.Get("Action.Details")
+                                            Details
                                         </button>
                                         <button class="btn secondary small" @onclick="() => OpenFolderAsync(execution.Id)" disabled="@busy">
-                                            @Localizer.Get("Action.OpenFolder")
+                                            Open folder
                                         </button>
                                     </div>
                                 </div>
@@ -184,14 +175,14 @@
         @if (selectedExecution is not null)
         {
             <section class="card">
-                <h3 style="margin-top: 18px;">Execution #@selectedExecution.Id — @selectedExecution.JobName</h3>
+                <h3>Execution #@selectedExecution.Id — @selectedExecution.JobName</h3>
 
                 <div class="detail-grid">
-                    <div class="detail"><span>@Localizer.Get("Detail.Status")</span><strong>@StatusLabel(selectedExecution.Status)</strong></div>
-                    <div class="detail"><span>@Localizer.Get("Detail.Created")</span><strong>@selectedExecution.CreatedAt</strong></div>
-                    <div class="detail"><span>@Localizer.Get("Detail.Queued")</span><strong>@(selectedExecution.QueuedAt ?? "—")</strong></div>
-                    <div class="detail"><span>@Localizer.Get("Detail.Started")</span><strong>@(selectedExecution.StartedAt ?? "—")</strong></div>
-                    <div class="detail"><span>@Localizer.Get("Detail.Finished")</span><strong>@(selectedExecution.FinishedAt ?? "—")</strong></div>
+                    <div class="detail"><span>Status</span><strong>@selectedExecution.Status</strong></div>
+                    <div class="detail"><span>Created</span><strong>@selectedExecution.CreatedAt</strong></div>
+                    <div class="detail"><span>Queued</span><strong>@(selectedExecution.QueuedAt ?? "—")</strong></div>
+                    <div class="detail"><span>Started</span><strong>@(selectedExecution.StartedAt ?? "—")</strong></div>
+                    <div class="detail"><span>Finished</span><strong>@(selectedExecution.FinishedAt ?? "—")</strong></div>
                 </div>
 
                 @if (!string.IsNullOrWhiteSpace(selectedExecution.Error))
@@ -199,10 +190,10 @@
                     <pre class="error">@selectedExecution.Error</pre>
                 }
 
-                <h3 style="margin-top: 18px;">@Localizer.Get("Artifacts") (@selectedArtifacts.Count)</h3>
+                <h3 style="margin-top: 18px;">Artifacts (@selectedArtifacts.Count)</h3>
                 @if (selectedArtifacts.Count == 0)
                 {
-                    <div class="empty">@Localizer.Get("Artifacts.Empty")</div>
+                    <div class="empty">No artifacts produced by this execution yet.</div>
                 }
                 else
                 {
@@ -211,7 +202,7 @@
                         {
                             <div class="list-item" @key="artifact.Id">
                                 <div class="list-item-header">
-                                    <button class="list-item-title file-link" title="@(Localizer.Get("Action.OpenFile"))"
+                                    <button class="list-item-title file-link" title="Abrir arquivo"
                                             @onclick="() => OpenArtifactAsync(artifact.Id)" disabled="@busy">
                                         @artifact.FileName
                                     </button>
@@ -231,9 +222,6 @@
     [Parameter]
     public IDesktopFacade Facade { get; set; } = default!;
 
-    [Parameter]
-    public IDesktopLocalizer Localizer { get; set; } = default!;
-
     private readonly CancellationTokenSource _lifetime = new();
     private readonly JobFormModel form = new();
 
@@ -251,7 +239,6 @@
 
     protected override async Task OnInitializedAsync()
     {
-        Localizer.LanguageChanged += OnLanguageChanged;
         await LoadAllAsync();
         _ = PollExecutionsAsync();
     }
@@ -270,7 +257,7 @@
 
     private async Task RefreshAllAsync()
     {
-        await RunAsync(LoadAllAsync, Localizer.Get("Message.WorkspaceRefreshed"));
+        await RunAsync(LoadAllAsync, "Workspace atualizado.");
     }
 
     private async Task LoadExecutionsAsync()
@@ -300,7 +287,7 @@
             form.Reset();
             selectedJobId = job.Id;
             await LoadAllAsync();
-            statusMessage = Localizer.Get("Message.JobCreated", job.Id);
+            statusMessage = $"Job #{job.Id} criado.";
         });
     }
 
@@ -314,7 +301,7 @@
             selectedExecutionId = execution.Id;
             selectedExecution = execution;
             selectedArtifacts = await Facade.GetArtifactsAsync(execution.Id, _lifetime.Token);
-            statusMessage = Localizer.Get("Message.ExecutionEnqueued", execution.Id);
+            statusMessage = $"Execução #{execution.Id} enfileirada.";
         });
     }
 
@@ -339,7 +326,7 @@
         await RunAsync(async () =>
         {
             var path = await Facade.OpenArtifactsFolderAsync(executionId, _lifetime.Token);
-            statusMessage = Localizer.Get("Message.FolderOpened", path);
+            statusMessage = $"Pasta aberta: {path}";
         });
     }
 
@@ -348,22 +335,9 @@
         await RunAsync(async () =>
         {
             var path = await Facade.OpenArtifactAsync(artifactId, _lifetime.Token);
-            statusMessage = Localizer.Get("Message.FileOpened", path);
+            statusMessage = $"Arquivo aberto: {path}";
         });
     }
-
-    private Task ChangeLanguageAsync(ChangeEventArgs args)
-    {
-        var code = args.Value?.ToString();
-        if (!string.IsNullOrWhiteSpace(code))
-        {
-            Localizer.SetLanguage(code);
-        }
-
-        return Task.CompletedTask;
-    }
-
-    private void OnLanguageChanged(object? sender, EventArgs e) => _ = InvokeAsync(StateHasChanged);
 
     private void ToggleSource(string source, bool selected)
     {
@@ -431,20 +405,6 @@
         }
     }
 
-    private string StatusLabel(string status)
-    {
-        var key = $"Status.{status}";
-        var text = Localizer.Get(key);
-        return text == key ? status : text;
-    }
-
-    private string PriorityLabel(string priority)
-    {
-        var key = $"Priority.{priority}";
-        var text = Localizer.Get(key);
-        return text == key ? priority : text;
-    }
-
     private static string StatusClass(string status) => status.ToLowerInvariant() switch
     {
         "enqueued" => "enqueued",
@@ -463,7 +423,6 @@
 
     public void Dispose()
     {
-        Localizer.LanguageChanged -= OnLanguageChanged;
         _lifetime.Cancel();
         _lifetime.Dispose();
     }
