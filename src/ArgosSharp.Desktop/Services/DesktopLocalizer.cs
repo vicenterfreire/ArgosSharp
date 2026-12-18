@@ -67,8 +67,34 @@ public sealed class DesktopLocalizer : IDesktopLocalizer
         ["Error.ArtifactNotFound"] = ["Artefato {0} não foi encontrado.", "Artifact {0} was not found."],
         ["Error.ArtifactFileNotFound"] = ["Arquivo de artefato não encontrado.", "Artifact file was not found."],
         ["Error.InvalidValue"] = ["Valor inválido para {0}: {1}", "Invalid value for {0}: {1}"],
+        ["Error.Generic"] = ["Ocorreu um erro inesperado.", "An unexpected error occurred."],
+        ["Error.JobNull"] = ["Job não encontrado.", "Job was not found."],
+        ["Error.JobExecutionResultNull"] = ["A execução não produziu resultado.", "The execution produced no result."],
+        ["Error.ExportFormatNotSupported"] = ["Formato de exportação não suportado.", "Export format is not supported."],
+        ["Error.StoragePathInvalid"] = ["Caminho de artefato inválido.", "Artifact path is invalid."],
+        ["Error.StoragePathNotRelative"] = ["Caminho de artefato deve ser relativo.", "Artifact path must be relative."],
+        ["Error.StoragePathEscapesRoot"] = ["Caminho de artefato fora do diretório permitido.", "Artifact path escapes the allowed directory."],
+        ["Error.StorageNotConfigured"] = ["Armazenamento não configurado.", "Storage is not configured."],
+        ["Error.ArtifactStorageKeyInvalid"] = ["Chave de artefato inválida.", "Artifact storage key is invalid."],
+        ["Error.ArtifactStorageKeyNotRelative"] = ["A chave de artefato deve ser relativa.", "Artifact storage key must be relative."],
+        ["Error.ArtifactPathEscapesRoot"] = ["Caminho de artefato fora da raiz local.", "Artifact path escapes the local artifacts root."],
+        ["Error.CsvExportNotSupported"] = ["Exportação CSV não suportada para este tipo de job.", "CSV export is not supported for this job type."],
         ["Label.UnknownJob"] = ["Job {0}", "Job {0}"],
         ["Language.Label"] = ["Idioma", "Language"]
+    };
+
+    private static readonly Dictionary<string, string> KnownErrorKeys = new(StringComparer.Ordinal)
+    {
+        ["Job is null"] = "Error.JobNull",
+        ["Job execution result is null"] = "Error.JobExecutionResultNull",
+        ["Storage path is invalid."] = "Error.StoragePathInvalid",
+        ["Storage path must be relative."] = "Error.StoragePathNotRelative",
+        ["Storage path escapes the configured storage root."] = "Error.StoragePathEscapesRoot",
+        ["Invalid artifact storage key."] = "Error.ArtifactStorageKeyInvalid",
+        ["Artifact storage key must be relative."] = "Error.ArtifactStorageKeyNotRelative",
+        ["Artifact path escapes the local artifacts root."] = "Error.ArtifactPathEscapesRoot",
+        ["Artifact file was not found."] = "Error.ArtifactFileNotFound",
+        ["Arquivo de artefato não encontrado."] = "Error.ArtifactFileNotFound"
     };
 
     private readonly string _preferencePath;
@@ -91,6 +117,26 @@ public sealed class DesktopLocalizer : IDesktopLocalizer
     ];
 
     public string CurrentLanguage => _currentLanguage;
+
+    public string ResolveErrorMessage(string? message)
+    {
+        if (string.IsNullOrWhiteSpace(message))
+            return Get("Error.Generic");
+
+        if (KnownErrorKeys.TryGetValue(message, out var key))
+            return Get(key);
+
+        if (message.StartsWith("Export format ", StringComparison.Ordinal) && message.EndsWith(" is not supported.", StringComparison.Ordinal))
+            return Get("Error.ExportFormatNotSupported");
+
+        if (message.StartsWith("CSV export is not supported for ", StringComparison.Ordinal))
+            return Get("Error.CsvExportNotSupported");
+
+        if (message.StartsWith("S3_BUCKET", StringComparison.Ordinal))
+            return Get("Error.StorageNotConfigured");
+
+        return message;
+    }
 
     public string Get(string key, params object[] arguments)
     {

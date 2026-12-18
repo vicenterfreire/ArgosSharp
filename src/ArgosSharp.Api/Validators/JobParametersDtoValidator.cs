@@ -1,3 +1,4 @@
+using ArgosSharp.Api.Localization;
 using ArgosSharp.Application.Contracts.Jobs;
 using FluentValidation;
 
@@ -8,16 +9,16 @@ namespace ArgosSharp.Api.Validators
         public JobParametersDtoValidator()
         {
             RuleFor(x => x.Query)
-                .NotEmpty().WithMessage("Query Parameters are required.");
+                .NotEmpty().WithApiMessage("Validation.QueryRequired");
 
             RuleFor(x => x.Sources)
-                .NotEmpty().WithMessage("Sources are required.");
+                .NotEmpty().WithApiMessage("Validation.SourcesRequired");
 
             RuleForEach(x => x.Sources)
-                .NotEmpty().WithMessage("Source must not be empty.");
+                .NotEmpty().WithApiMessage("Validation.SourceEmpty");
 
             RuleFor(x => x.Depth)
-                .GreaterThan(0).WithMessage("Depth must be greater than 0");
+                .GreaterThan(0).WithApiMessage("Validation.DepthGreaterThanZero");
         }
     }
 }

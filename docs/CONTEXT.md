@@ -34,6 +34,7 @@
 - **FATO (docs):** documentação consolidada em `docs/`; `specs/` e `knowledge-base/` movidos para dentro de `docs/`; diagramas/rascunhos arquivados.
 - **FATO (docs):** `docs/index.md` é o manual do usuário final do desktop (primeiro uso, criação/execução de jobs, artefatos, caminhos locais e solução de problemas); `docs/CODE_INDEX.md` continua como índice técnico.
 - **FATO (código):** i18n do desktop: `IDesktopLocalizer`/`DesktopLocalizer` com `pt-BR` e `en-US`, preferência persistida em `data/ui-language.txt`, seletor no cabeçalho e tradução de rótulos/status/mensagens do facade sem alterar Domain/Application.
+- **FATO (código, branch feature/004-complete-i18n):** API localiza ProblemDetails/validação por Accept-Language (pt-BR default, en-US) via ApiTextCatalog; Desktop mapeia mensagens conhecidas de erro de camadas inferiores na borda (ResolveErrorMessage). Push/PR e release pendentes de decisão do dev.
 
 ## Pendências conhecidas
 

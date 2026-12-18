@@ -114,6 +114,45 @@ public class DesktopLocalizerTests
         localizer.Get("Missing.Key").Should().Be("Missing.Key");
     }
 
+    [Test]
+    public void ResolveErrorMessage_WhenKnownInfrastructureMessage_ReturnsLocalizedText()
+    {
+        var localizer = new DesktopLocalizer(_paths);
+
+        localizer.ResolveErrorMessage("Storage path is invalid.").Should().Be("Caminho de artefato inválido.");
+
+        localizer.SetLanguage("en-US");
+        localizer.ResolveErrorMessage("Storage path is invalid.").Should().Be("Artifact path is invalid.");
+    }
+
+    [Test]
+    public void ResolveErrorMessage_WhenLocalAppPathsMessage_ReturnsLocalizedText()
+    {
+        var localizer = new DesktopLocalizer(_paths);
+
+        localizer.ResolveErrorMessage("Artifact storage key must be relative.").Should().Be("A chave de artefato deve ser relativa.");
+
+        localizer.SetLanguage("en-US");
+        localizer.ResolveErrorMessage("Artifact path escapes the local artifacts root.").Should().Be("Artifact path escapes the local artifacts root.");
+    }
+
+    [Test]
+    public void ResolveErrorMessage_WhenCsvExportMessage_ReturnsLocalizedText()
+    {
+        var localizer = new DesktopLocalizer(_paths);
+
+        localizer.ResolveErrorMessage("CSV export is not supported for ArgosSharp.JobType.")
+            .Should().Be("Exportação CSV não suportada para este tipo de job.");
+    }
+
+    [Test]
+    public void ResolveErrorMessage_WhenUnknown_ReturnsOriginalMessage()
+    {
+        var localizer = new DesktopLocalizer(_paths);
+
+        localizer.ResolveErrorMessage("some raw error").Should().Be("some raw error");
+    }
+
     private sealed class TestPaths(string dataDirectory) : ILocalAppPaths
     {
         public string RootDirectory => Directory.GetParent(dataDirectory)?.FullName ?? dataDirectory;

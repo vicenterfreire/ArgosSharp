@@ -1,5 +1,6 @@
-﻿using ArgosSharp.Application.Contracts.Jobs;
+using ArgosSharp.Application.Contracts.Jobs;
 using ArgosSharp.Application.UseCase.Scraper;
+using ArgosSharp.Api.Localization;
 using FluentValidation;
 
 namespace ArgosSharp.Api.Validators
@@ -10,17 +11,17 @@ namespace ArgosSharp.Api.Validators
         {
             RuleFor(x => x.Name)
                 .Cascade(CascadeMode.Stop)
-                .NotEmpty().WithMessage("Name is required")
-                .Must(name => !string.IsNullOrWhiteSpace(name)).WithMessage("Name is required");
+                .NotEmpty().WithApiMessage("Validation.NameRequired")
+                .Must(name => !string.IsNullOrWhiteSpace(name)).WithApiMessage("Validation.NameRequired");
 
             RuleFor(x => x.JobType)
-                .IsInEnum().WithMessage("Invalid JobType");
+                .IsInEnum().WithApiMessage("Validation.InvalidJobType");
 
             RuleFor(x => x.Priority)
-                .IsInEnum().WithMessage("Invalid Priority");
+                .IsInEnum().WithApiMessage("Validation.InvalidPriority");
 
             RuleFor(x => x.Parameters)
-                .NotNull().WithMessage("Parameters are required.")
+                .NotNull().WithApiMessage("Validation.ParametersRequired")
                 .SetValidator(new JobParametersDtoValidator());
 
             if (scraperContext is not null)
@@ -28,7 +29,7 @@ namespace ArgosSharp.Api.Validators
                 RuleForEach(x => x.Parameters!.Sources)
                     .Must((request, source) => scraperContext.IsKnowSource(source, request.JobType))
                     .When(x => x.Parameters?.Sources is not null)
-                    .WithMessage("Source '{PropertyValue}' is not registered for the selected job type.");
+                    .WithApiMessage("Validation.SourceNotRegistered", (_, source) => source);
             }
         }
     }
