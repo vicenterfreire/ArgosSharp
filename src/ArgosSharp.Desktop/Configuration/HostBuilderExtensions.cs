@@ -21,15 +21,27 @@ public static class HostBuilderExtensions
 {
     public static HostApplicationBuilder ConfigureDesktop(this HostApplicationBuilder builder)
     {
+        builder.ConfigureDesktopCore();
+
+        // Required by BlazorWebView: registers JS interop, navigation and
+        // static web assets services used by wwwroot/_framework/blazor.webview.js.
+        builder.Services.AddWpfBlazorWebView();
+        builder.Services.AddSingleton<MainWindow>();
+
+        return builder;
+    }
+
+    /// <summary>
+    /// Registers local desktop services without WPF/Blazor UI. Used by headless modes
+    /// such as health-check and scheduled ticks.
+    /// </summary>
+    public static HostApplicationBuilder ConfigureDesktopCore(this HostApplicationBuilder builder)
+    {
         var paths = new LocalAppPaths();
         paths.EnsureDirectories();
 
         builder.Services.AddSingleton<ILocalAppPaths>(paths);
         builder.Services.AddHttpClient();
-
-        // Required by BlazorWebView: registers JS interop, navigation and
-        // static web assets services used by wwwroot/_framework/blazor.webview.js.
-        builder.Services.AddWpfBlazorWebView();
 
         var connectionString = $"Data Source={paths.DatabasePath}";
         builder.Services.AddLocalInfrastructure(connectionString);
@@ -45,7 +57,7 @@ public static class HostBuilderExtensions
 
         builder.Services.AddSingleton<IDesktopLocalizer, DesktopLocalizer>();
         builder.Services.AddSingleton<IDesktopFacade, DesktopFacade>();
-        builder.Services.AddSingleton<MainWindow>();
+        builder.Services.AddSingleton<Health.IScraperHealthService, Health.ScraperHealthService>();
 
         builder.Services.AddHostedService<LocalBootstrapper>();
         builder.Services.AddHostedService<LocalJobWorker>();

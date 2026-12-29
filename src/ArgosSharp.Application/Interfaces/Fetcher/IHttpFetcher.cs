@@ -10,5 +10,10 @@
         /// <returns>The response content as a string.</returns>
         /// <exception cref="HttpRequestException">Thrown when the HTTP response status code indicates an error.</exception>
         Task<string> GetStringAsync(string url);
+
+        /// <summary>
+        /// Sends an HTTP POST request with a form-encoded or JSON payload and returns the response body as a string.
+        /// </summary>
+        Task<string> PostStringAsync(string url, object payload);
     }
 }

@@ -105,3 +105,23 @@ Para localizar rapidamente no Explorer, cole `%LocalAppData%\ArgosSharp` na barr
 - Um usuário por máquina; sem autenticação.
 - Sem edição avançada de jobs após a criação.
 - Formato de instalador ainda não definido: esta pré-release é distribuída como ZIP portátil.
+
+## 11. Dashboard de saúde dos scrapers
+
+O ArgosSharp também oferece um dashboard web local para acompanhar se os portais mudaram de layout ou pararam de responder. Ele mostra **um card por fonte**, com a borda esquerda colorida por status: **verde = OK**, **azul = Sem notícias** (informativo, não é erro), **laranja = Atenção**, **vermelho = Quebrado**.
+
+Como usar:
+
+1. Execute `ArgosSharp.Desktop.exe --health-dashboard` (abre o navegador em `http://localhost:5088`).
+2. Para acessar de outro dispositivo na mesma rede (celular ou PC do trabalho), acesse `http://<IP-do-PC>:5088`. O servidor escuta em todas as interfaces por padrão; para restringir, use `--urls http://localhost:5088`.
+3. O botão **Rodar checagem** executa a sondagem sob demanda. O relatório fica em `%LocalAppData%\ArgosSharp\health\latest.json`, com histórico em `health\history\`.
+
+Para a checagem diária automática, agende no **Agendador de Tarefas do Windows** o comando:
+
+```text
+ArgosSharp.Desktop.exe --health-check-once
+```
+
+Ele roda a sondagem uma vez, grava o relatório e encerra sem abrir janela. O dashboard lê esse arquivo e atualiza os cards automaticamente.
+
+> Opcional: definir a variável de ambiente `ARGOS_HEALTH_TOKEN` exige o cabeçalho `X-Argos-Health-Token` (ou `?token=...` na URL) para abrir o dashboard e chamar `/api/health` e `/api/health/run`. Sem essa variável, o acesso é livre na rede local.
