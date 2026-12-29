@@ -43,7 +43,7 @@ Para detectar `Atenção` sem guardar HTML antigo, registrar **apenas métricas 
 
 Caminho mais simples, reutilizando o que já existe:
 
-1. Adicionar um **modo headless** no entrypoint do Desktop, por argumento (ex.: `ArgosSharp.Desktop.exe --health-check`): constrói o mesmo host via `ConfigureDesktop()`, **não abre janela**, executa a sondagem das sources registradas, grava o relatório em `%LocalAppData%\ArgosSharp\...` e encerra.
+1. Adicionar um **modo headless** no entrypoint do Desktop, por argumento (ex.: `Argos.exe --health-check`): constrói o mesmo host via `ConfigureDesktop()`, **não abre janela**, executa a sondagem das sources registradas, grava o relatório em `%LocalAppData%\ArgosSharp\...` e encerra.
 2. Criar uma **tarefa agendada no Windows** (uma vez ao dia, em horário definido pelo dev) apontando para esse comando.
 3. O relatório fica disponível em arquivo local (texto/JSON) e, numa etapa posterior, pode ser exibido no Desktop.
 
@@ -52,15 +52,15 @@ Isso evita criar um projeto novo só para a checagem e mantém um único composi
 ## Implementação verificada (FATO, 2026-12-28)
 
 - `dotnet build ArgosSharp.slnx`: 0 erros. `dotnet test ArgosSharp.slnx`: **150/150 verdes** (incluindo 7 novos testes em `tests/ArgosSharp.Desktop.UnitTests/Health/`).
-- `ArgosSharp.Desktop.exe --health-check-once`: rodou contra os portais reais e gravou `%LocalAppData%\ArgosSharp\health\latest.json` + histórico. Resultado observado: `caraguatatuba` OK (4 itens), `sao_jose_dos_campos` OK (15 itens), `sao_sebastiao` Quebrado (seletor `page-content`/`article`/`notice-date` ausente no HTML atual), `ubatuba` Quebrado (seletor `blog-items`/`search-item-content` ausente no HTML atual). **Os scrapers dessas duas fontes não foram alterados** — o dashboard cumpriu o papel de detectar mudança de layout.
-- `ArgosSharp.Desktop.exe --health-dashboard`: serviu HTML na porta 5088 com cards e borda lateral esquerda por status (verde `#22c55e`, azul `#3b82f6`, laranja `#f59e0b`, vermelho `#ef4444`), mais `/api/health` e `POST /api/health/run`. Binding padrão `http://0.0.0.0:5088` para acesso do celular/PC do trabalho; `ARGOS_HEALTH_TOKEN` opcional protege os endpoints.
+- `Argos.exe --health-check-once`: rodou contra os portais reais e gravou `%LocalAppData%\ArgosSharp\health\latest.json` + histórico. Resultado observado: `caraguatatuba` OK (4 itens), `sao_jose_dos_campos` OK (15 itens), `sao_sebastiao` Quebrado (seletor `page-content`/`article`/`notice-date` ausente no HTML atual), `ubatuba` Quebrado (seletor `blog-items`/`search-item-content` ausente no HTML atual). **Os scrapers dessas duas fontes não foram alterados** — o dashboard cumpriu o papel de detectar mudança de layout.
+- `Argos.exe --health-dashboard`: serviu HTML na porta 5088 com cards e borda lateral esquerda por status (verde `#22c55e`, azul `#3b82f6`, laranja `#f59e0b`, vermelho `#ef4444`), mais `/api/health` e `POST /api/health/run`. Binding padrão `http://0.0.0.0:5088` para acesso do celular/PC do trabalho; `ARGOS_HEALTH_TOKEN` opcional protege os endpoints.
 - Para corrigir o build que impedia a feature, `IHttpFetcher` recebeu `PostStringAsync` (já exigido por `ParaibunaScraper.cs:55`) e `HttpClientFetcher` o implementou via JSON. Tests stub atualizado.
 
 ## Etapas verificáveis
 
 1. ~~**M1 — Entrypoint headless**~~ **concluído:** `--health-check-once` e `--health-dashboard` via `App.xaml.cs` + `HealthDashboardHost`, sem WPF.
 2. ~~**M2 — Sondagem e relatório**~~ **concluído:** `ScraperHealthProbe`, `ScraperHealthService`, `ScraperHealthRule` e persistência em `%LocalAppData%\ArgosSharp\health\`.
-3. **M3 — Agendamento Windows:** **DECISÃO (dev):** o próprio dev agenda no PC; não criamos tarefa automaticamente. Comando: `ArgosSharp.Desktop.exe --health-check-once` uma vez por dia.
+3. **M3 — Agendamento Windows:** **DECISÃO (dev):** o próprio dev agenda no PC; não criamos tarefa automaticamente. Comando: `Argos.exe --health-check-once` uma vez por dia.
 4. **M4 — Exibição/alerta no Desktop (opcional, ver 006):** mostrar último status por source na janela WPF e avisar apenas em `Atenção`/`Quebrado`; pode virar recurso da licença.
 
 ## Exemplos de critérios de aceite (a detalhar na spec)

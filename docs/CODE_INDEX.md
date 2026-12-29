@@ -9,7 +9,7 @@
 - `src/ArgosSharp.Application` — casos de uso, contratos, portas (interfaces), serviços de orquestração
 - `src/ArgosSharp.Infrastructure` — EF Core (Postgres/SQLite), filesystem storage, scrapers, exporters, HTTP/parser
 - `src/ArgosSharp.Api` — host HTTP ASP.NET Core, controllers, DI de API, validators, mappings
-- `src/ArgosSharp.Desktop` — host Windows Blazor Hybrid (WPF), DI local, UI, fila durável e bootstrap local
+- `src/ArgosSharp.Desktop` — host Windows Blazor Hybrid (WPF), DI local, UI, fila durável e bootstrap local; `<AssemblyName>Argos</AssemblyName>` gera `Argos.exe` (RootNamespace mantido `ArgosSharp.Desktop`)
 - `tests/*` — testes unitários por camada (Domain/Application/Api/Infrastructure/Desktop)
 
 ## Entrypoints e composição

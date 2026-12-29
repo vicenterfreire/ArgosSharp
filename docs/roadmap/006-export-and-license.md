@@ -54,11 +54,11 @@ Pontos a confirmar: se `JSON` fica gratuito ou Pro; quais formatos extras entram
 
 | Opção | Como funciona | Prós / contras |
 |---|---|---|
-| **A — Windows cria uma tarefa por job** | Desktop cria/atualiza tarefas no Agendador (ex.: `schtasks` / API) e o Windows chama `ArgosSharp.Desktop.exe --run-job <id>` | Não precisa de processo residente; mas exige sincronizar SQLite ↔ Agendador e lidar com permissões/N tarefas |
+| **A — Windows cria uma tarefa por job** | Desktop cria/atualiza tarefas no Agendador (ex.: `schtasks` / API) e o Windows chama `Argos.exe --run-job <id>` | Não precisa de processo residente; mas exige sincronizar SQLite ↔ Agendador e lidar com permissões/N tarefas |
 | **B — Agente residente** | Um `hostAgent` (serviço Windows ou app em background no logon) faz polling de `NextRunUtc` no SQLite e enfileira jobs vencidos | Estado único no SQLite, sem integração COM; mas depende do agente estar vivo e precisa tratar "perdido enquanto PC desligado" ao iniciar |
 | **C — Híbrido (recomendação inicial)** | Uma única tarefa do Windows acorda o agente periodicamente (ex.: a cada minuto/hora); o agente consulta `NextRunUtc` no SQLite e dispara só o que venceu | Disparo confiável pelo Windows + estado único no SQLite + só uma tarefa agendada; adiciona um entrypoint headless compartilhado com 005 |
 
-**INFERÊNCIA:** a opção C reaproveita o mesmo entrypoint headless proposto em 005 (`ArgosSharp.Desktop.exe --health-check` / `--scheduled-tick`), evitando manter duas arquiteturas de host paralelas. Se o dev preferir um `hostAgent` separado, vale extrair `ConfigureDesktop()` para um pacote/assembly compartilhado sem WPF para não arrastar `AddWpfBlazorWebView()` para um processo console. Ainda **DESCONHECIDO:** se a licença é verificada no agendamento (ao criar o schedule) ou no disparo de cada execução agendada.
+**INFERÊNCIA:** a opção C reaproveita o mesmo entrypoint headless proposto em 005 (`Argos.exe --health-check` / `--scheduled-tick`), evitando manter duas arquiteturas de host paralelas. Se o dev preferir um `hostAgent` separado, vale extrair `ConfigureDesktop()` para um pacote/assembly compartilhado sem WPF para não arrastar `AddWpfBlazorWebView()` para um processo console. Ainda **DESCONHECIDO:** se a licença é verificada no agendamento (ao criar o schedule) ou no disparo de cada execução agendada.
 
 ## Mecanismo de licença (INFERÊNCIA — a decidir)
 

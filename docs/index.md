@@ -19,7 +19,7 @@ Ele **não exige** Docker, PostgreSQL, MinIO, `.env` ou qualquer serviço extern
 ## 3. Primeiro uso
 
 1. Baixe e extraia `ArgosSharp-0.1.0-rc.1-win-x64.zip` para uma pasta de sua escolha.
-2. Execute `ArgosSharp.Desktop.exe`.
+2. Execute `Argos.exe`. (Nas próximas builds o binário passa a ter esse nome; o ZIP `0.1.0-rc.1` ainda trazia `ArgosSharp.Desktop.exe`.)
 3. Na primeira abertura o aplicativo cria automaticamente:
    - `%LocalAppData%\ArgosSharp\data\argos.db` — banco local;
    - `%LocalAppData%\ArgosSharp\artifacts\` — arquivos gerados;
@@ -112,14 +112,14 @@ O ArgosSharp também oferece um dashboard web local para acompanhar se os portai
 
 Como usar:
 
-1. Execute `ArgosSharp.Desktop.exe --health-dashboard` (abre o navegador em `http://localhost:5088`).
+1. Execute `Argos.exe --health-dashboard` (abre o navegador em `http://localhost:5088`).
 2. Para acessar de outro dispositivo na mesma rede (celular ou PC do trabalho), acesse `http://<IP-do-PC>:5088`. O servidor escuta em todas as interfaces por padrão; para restringir, use `--urls http://localhost:5088`.
 3. O botão **Rodar checagem** executa a sondagem sob demanda. O relatório fica em `%LocalAppData%\ArgosSharp\health\latest.json`, com histórico em `health\history\`.
 
 Para a checagem diária automática, agende no **Agendador de Tarefas do Windows** o comando:
 
 ```text
-ArgosSharp.Desktop.exe --health-check-once
+Argos.exe --health-check-once
 ```
 
 Ele roda a sondagem uma vez, grava o relatório e encerra sem abrir janela. O dashboard lê esse arquivo e atualiza os cards automaticamente.

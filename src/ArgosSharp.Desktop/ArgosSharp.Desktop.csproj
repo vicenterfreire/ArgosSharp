@@ -8,7 +8,7 @@
     <LangVersion>latestmajor</LangVersion>
     <UseWPF>true</UseWPF>
     <RootNamespace>ArgosSharp.Desktop</RootNamespace>
-    <AssemblyName>ArgosSharp.Desktop</AssemblyName>
+    <AssemblyName>Argos</AssemblyName>
     <ApplicationIcon>Assets\argossharp.ico</ApplicationIcon>
   </PropertyGroup>
 
