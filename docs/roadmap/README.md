@@ -15,7 +15,8 @@
 **DECISÕES (dev, 2026-12-28):**
 - Checagem diária **sem HTML salvo / fixtures** (risco de falso positivo por não refletir o site atual); verificação do código acontece por feature, rodando os unit-tests a cada implementação.
 - Falta de notícias para o termo de teste **não é erro**; o diagnóstico de saúde não pode depender de o termo retornar resultados.
-- A checagem diária roda no **cron local do Windows** (notebook ligado ~99% do tempo).
+- A checagem diária roda no **cron local do Windows** (notebook ligado ~99% do tempo); o agendamento é configurado pelo próprio dev no PC.
+- **DECISÃO (dev, 2026-12-28):** dashboard web com card por scraper e borda lateral esquerda colorida; azul para `Sem notícias` aprovado.
 - Agendamento de jobs do usuário em horário definido é **recurso da licença**, apoiado no Agendador de Tarefas do Windows e exigindo uma arquitetura de agendamento / `hostAgent` no código.
 
 ## Princípios que atravessam o roadmap

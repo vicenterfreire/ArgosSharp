@@ -60,7 +60,7 @@ Isso evita criar um projeto novo só para a checagem e mantém um único composi
 
 1. ~~**M1 — Entrypoint headless**~~ **concluído:** `--health-check-once` e `--health-dashboard` via `App.xaml.cs` + `HealthDashboardHost`, sem WPF.
 2. ~~**M2 — Sondagem e relatório**~~ **concluído:** `ScraperHealthProbe`, `ScraperHealthService`, `ScraperHealthRule` e persistência em `%LocalAppData%\ArgosSharp\health\`.
-3. **M3 — Agendamento Windows:** pendente — configurar no Agendador de Tarefas do PC do dev o comando `ArgosSharp.Desktop.exe --health-check-once` uma vez por dia.
+3. **M3 — Agendamento Windows:** **DECISÃO (dev):** o próprio dev agenda no PC; não criamos tarefa automaticamente. Comando: `ArgosSharp.Desktop.exe --health-check-once` uma vez por dia.
 4. **M4 — Exibição/alerta no Desktop (opcional, ver 006):** mostrar último status por source na janela WPF e avisar apenas em `Atenção`/`Quebrado`; pode virar recurso da licença.
 
 ## Exemplos de critérios de aceite (a detalhar na spec)
