@@ -2,10 +2,11 @@
 
 ## Status
 
-- **Estado:** planejado; nenhuma implementação iniciada.
-- **Data:** 2026-12-28.
-- **Origem:** **DECISÃO (dev, 2026-12-28)** — licença simples para liberar mais opções, principalmente mais formatos de exportação e agendamento de execuções; depois da checagem diária (005).
-- **Dependência:** 005 (ter confiabilidade diária antes de oferecer opções pagas).
+- **Estado:** especificado e planejado; nenhuma implementação iniciada. Spec em [`docs/specs/features/006-extra-exports-and-local-license/`](../specs/features/006-extra-exports-and-local-license/spec.md).
+- **Data:** 2026-12-28 (escopo revisado no mesmo dia pelo dev).
+- **Origem:** **DECISÃO (dev, 2026-12-28)** — licença simples para liberar mais opções de exportação, depois da checagem diária (005).
+- **Escopo revisado (DECISÃO dev, 2026-12-28):** foco em **exportações extras (JSON, XLSX, SQL) + licença local**. **Agendamento de jobs / `hostAgent` fica adiado para iniciativa posterior**; a análise abaixo permanece como registro para quando for retomado.
+- **Dependência:** 005 (confiabilidade diária antes de oferecer opções pagas).
 
 ## Princípios (DECISÃO do dev)
 
@@ -22,22 +23,26 @@
 - `Main.razor` não tem seletor de formato de exportação; o Desktop hoje abre o artefato gerado pela execução.
 - Não existe arquivo `LICENSE` no repositório.
 
-## Divisão proposta (INFERÊNCIA — aguardando decisão do dev)
+## Divisão confirmada (DECISÃO dev, 2026-12-28)
 
 | Recurso | Gratuito | Licença Pro |
 |---|---|---|
-| Todas as sources, busca, jobs, histórico, execuções, CSV | ✅ | ✅ |
-| Exportação JSON | ✅ (já existe o exporter, só falta registrar) | ✅ |
-| Outros formatos: XLSX/EXCEL, PDF/resumo, Parquet | — | ✅ |
-| **Agendar jobs do usuário em horário definido** | — | ✅ |
-| Visão do relatório de saúde / aviso de source quebrada | ver decisão abaixo | ✅ (padrão proposto) |
-| Filtros salvos / remoção de duplicados (se fizer sentido depois) | — | ✅ |
+| Todas as sources/regiões, busca, jobs, histórico, execuções, dashboard de saúde (005) | ✅ | ✅ |
+| Exportação CSV | ✅ | ✅ |
+| Exportação JSON, XLSX e SQL (`CREATE TABLE` + `INSERT`) | — | ✅ |
+| **Agendar jobs do usuário em horário definido** | — | **Adiado** para iniciativa posterior (fora da 006) |
 
-Pontos a confirmar: se `JSON` fica gratuito ou Pro; quais formatos extras entram primeiro; se a checagem diária (005) e seu relatório são visíveis gratuitamente no Desktop, ficando Pro apenas o agendamento de jobs e/ou alertas automáticos.
+**DECISÕES (dev, 2026-12-28):**
+- *"Só CSV grátis; JSON + XLSX + SQL Pro"*.
+- `SQL` = **script `.sql` INSERT**, não banco `.sqlite`/`.db` nem `COPY` PostgreSQL.
+- **ClosedXML autorizado** para XLSX (única dependência NuGet nova).
+- Agendamento de jobs fica para mais pra frente; foco atual é exportação + licença local.
 
-**Distinção importante:** a checagem diária de saúde (005) é uma tarefa fixa do Windows, interna e não ligada à licença. O recurso Pro é **o usuário agendar suas próprias execuções de jobs** em determinado horário.
+**Distinção importante:** a checagem diária de saúde (005) é uma tarefa fixa do Windows, interna e não ligada à licença. O recurso Pro, quando implementado, será **o usuário agendar suas próprias execuções de jobs** em determinado horário.
 
-## Agendamento de jobs e `hostAgent` (DECISÃO de direção do dev)
+## Agendamento de jobs e `hostAgent` (ADIADO — registro para iniciativa futura)
+
+> **DECISÃO (dev, 2026-12-28):** agendamento de jobs do usuário saiu do escopo da 006 e fica para mais pra frente. O conteúdo abaixo preserva a análise de direção já registrada, **sem implementação nesta feature**.
 
 **DECISÃO (dev, 2026-12-28):** usar o próprio Agendador de Tarefas do Windows para manter jobs em agendamento e rodar em determinado horário. Isso exige alteração no código para consumir uma arquitetura de agendamento e, provavelmente, um **host/agent específico** para disparar as execuções.
 
@@ -70,18 +75,19 @@ Pontos a confirmar: se `JSON` fica gratuito ou Pro; quais formatos extras entram
 
 ## Etapas verificáveis
 
-1. **M1 — Contrato de exportação:** registrar `JsonResultExporter`, confirmar assinatura de `IResultExporter`/`ExportService` e inventariar formatos suportados por `JobType`.
-2. **M2 — Formato extra 1 (EXCEL/XLSX):** implementar exporter e testar com `NewsArticle`; avaliar se precisa de nova dependência NuGet (ver riscos).
-3. **M3 — Seletor de formato no Desktop:** escolher formato na UI, gerar/abrir artefato correspondente, mensagens PT/EN via `DesktopLocalizer`.
-4. **M4 — Arquitetura de agendamento + `hostAgent`:** modelo de `NextRunUtc` no SQLite, entrypoint headless/tick, dispatcher que enfileira jobs vencidos e integração com o Agendador de Tarefas do Windows; testes de job no horário, job fora do horário e recuperação após PC desligado.
-5. **M5 — Licença local:** leitura/validação offline da chave, tela de ativação, persistência local e fallback gracioso.
-6. **M6 — Gating dos recursos Pro:** liberar formatos extras e agendamento de jobs conforme a chave; testes de "sem chave" e "com chave".
-7. **M7 — Documentação e distribuição:** atualizar `docs/index.md` (manual), `docs/CODE_INDEX.md`, `docs/CONTEXT.md` e decidir o arquivo `LICENSE` do repositório.
+Detalhamento em [`tasks.md`](../specs/features/006-extra-exports-and-local-license/tasks.md) e [`acceptance.md`](../specs/features/006-extra-exports-and-local-license/acceptance.md).
+
+1. ~~**M4 — Arquitetura de agendamento + `hostAgent`**~~ **ADIADO** para iniciativa posterior (DECISÃO dev).
+2. **M1 — Contrato de exportação:** mapeamento único de colunas, registro de `JsonResultExporter`, testes.
+3. **M2 — XLSX (ClosedXML) e SQL (`CREATE TABLE` + `INSERT`):** exporters, DI e testes por formato.
+4. **M3 — Licença local:** `ILicenseService` offline, leitura de `license.key`, tela de ativação e fallback gracioso.
+5. **M5 — Seletor de formato + gating:** escolha do formato no Desktop, persistência, `JobProcessorService`, bloqueio Pro sem chave, i18n PT/EN.
+6. **M6 — Documentação e validação:** manual, índice de código, roadmap e smoke com/sem licença.
 
 ## Riscos e decisões pendentes
 
-- **Nova dependência NuGet:** XLSX/PDF geralmente exigem biblioteca externa (ex.: ClosedXML/QuestPDF). `AGENTS.md` exige autorização explícita antes de adicionar dependências; **DECISÃO pendente** se vale a dependência ou se começa por um formato sem dependência nova (ex.: JSON/CSV aprimorado, Markdown/HTML).
+- **Nova dependência NuGet:** **DECISÃO (dev, 2026-12-28):** `ClosedXML` autorizado para XLSX; PDF/QuestPDF seguem fora de escopo.
 - **Segurança da chave:** chave pública embutida impede fraude casual, não impede engenharia reversa; adequado para licença de uso próprio/simples, não para modelo corporativo com SLA.
 - **Licença do código:** não há `LICENSE` hoje (**FATO**). Decidir antes de distribuir qualquer chave paga o que é open-source e o que é licenciado.
 - **Escopo de i18n:** novos textos da UI (seletor de formato, ativação) devem seguir `pt-BR`/`en-US` conforme feature 004.
-- **DECISÃO pendente:** plano exato Gratuito vs Pro, formatos prioritários, validade da chave (vitalícia vs anual), opção A/B/C de agendamento, e se o relatório/alerta de 005 fica Pro ou gratuito.
+- **DECISÃO pendente:** validade da chave (vitalícia vs anual), vínculo à máquina, algoritmo de assinatura (Ed25519 vs HMAC), política de migração SQLite para o formato do job e arquivo `LICENSE` do repositório. Opção A/B/C de agendamento fica para a iniciativa futura.

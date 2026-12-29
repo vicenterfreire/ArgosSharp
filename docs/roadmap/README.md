@@ -8,7 +8,7 @@
 | # | Iniciativa | Status | Dependência | Documento |
 |---|---|---|---|---|
 | 005 | Checagem diária de saúde dos scrapers + dashboard web | **Implementada (primeira versão)**; agendamento Windows pendente de configuração no PC | Nenhuma; beneficia-se de PR #24/#25 mergeados | [005-daily-scraper-health-check.md](005-daily-scraper-health-check.md) |
-| 006 | Exportações extras + licença local | Planejado (sem código) | 005 (confiabilidade antes de cobrar por opções) | [006-export-and-license.md](006-export-and-license.md) |
+| 006 | Exportações extras (JSON, XLSX, SQL) + licença local | **Spec/plan/tasks/acceptance prontos**; sem código | 005 (confiabilidade antes de cobrar por opções) | [006-export-and-license.md](006-export-and-license.md) · [spec](../specs/features/006-extra-exports-and-local-license/spec.md) |
 
 **DECISÃO (dev, 2026-12-28):** as duas iniciativas entram no roadmap; a checagem diária vem primeiro, exportação + licença depois.
 
@@ -17,7 +17,8 @@
 - Falta de notícias para o termo de teste **não é erro**; o diagnóstico de saúde não pode depender de o termo retornar resultados.
 - A checagem diária roda no **cron local do Windows** (notebook ligado ~99% do tempo); o agendamento é configurado pelo próprio dev no PC.
 - **DECISÃO (dev, 2026-12-28):** dashboard web com card por scraper e borda lateral esquerda colorida; azul para `Sem notícias` aprovado.
-- Agendamento de jobs do usuário em horário definido é **recurso da licença**, apoiado no Agendador de Tarefas do Windows e exigindo uma arquitetura de agendamento / `hostAgent` no código.
+- Agendamento de jobs do usuário em horário definido é **recurso da licença**, apoiado no Agendador de Tarefas do Windows e exigindo uma arquitetura de agendamento / `hostAgent` no código. **DECISÃO (dev, 2026-12-28):** fica **adiado** para iniciativa posterior; 006 foca em exportações extras + licença local.
+- **DECISÕES (dev, 2026-12-28) para 006:** só CSV gratuito; JSON, XLSX e SQL (script `.sql` INSERT) exigem licença Pro local/offline; `ClosedXML` autorizado para XLSX.
 - **DECISÃO (dev, 2026-12-28):** o binário final do Desktop passa a se chamar **`Argos.exe`** (`<AssemblyName>Argos</AssemblyName>`), nome do produto. Projetos, namespaces e `%LocalAppData%\ArgosSharp\` permanecem com o nome atual por enquanto; o rename completo de solução/repositório para `Argos` fica para depois, se o dev decidir.
 
 ## Princípios que atravessam o roadmap
