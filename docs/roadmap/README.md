@@ -29,6 +29,6 @@
 
 ## Fora do roadmap imediato
 
-- **FATO:** `0.1.0-rc.1` publicado; `0.1.0-rc.2` adiado pelo dev até a conclusão de outros scrapers.
+- **FATO:** `0.1.0-rc.1` e `0.1.0-rc.2` publicados; o `0.1.0-rc.2` (2026-12-28, PR #26) introduz `Argos.exe` e o dashboard web de saúde. A decisão anterior de adiar o rc.2 até outros scrapers foi superada pelo dev ao autorizar este release.
 - **FATO:** PR #24 (i18n API/Desktop) e PR #25 (scraper de São José dos Campos) abertas contra `main`, aguardando revisão/merge.
 - **FATO:** `docs/specs/features/001..003` registram features concluídas; este diretório não substitui essas specs nem cria specs fictícias. Quando uma iniciativa virar implementação, seguir o fluxo de `docs/specs/features/NNN-.../` (`spec.md`, `plan.md`, `tasks.md`, `acceptance.md`) descrito em `AGENTS.md`.
