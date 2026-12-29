@@ -1,6 +1,7 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using FluentValidation;
 
+using ArgosSharp.Api.Localization;
 using ArgosSharp.Application.Contracts.Jobs;
 using ArgosSharp.Application.UseCase.Jobs.CreateJob;
 using ArgosSharp.Application.UseCase.Jobs.GetJob;
@@ -32,13 +33,14 @@ namespace ArgosSharp.Api.Controllers
         [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status404NotFound)]
         public async Task<ActionResult<JobResponse>> GetJobById(int id)
         {
+            var language = GetLanguage();
             var job = await getJobUseCase.GetJobAsync(id);
             if (job is null)
             {
                 return NotFound(new ProblemDetails
                 {
-                    Title = "Job not found",
-                    Detail = $"No job with id {id} was found.",
+                    Title = ApiTextCatalog.Get(language, "Error.JobNotFound.Title"),
+                    Detail = ApiTextCatalog.Get(language, "Error.JobNotFound.Detail", id),
                     Status = StatusCodes.Status404NotFound
                 });
             }
@@ -52,7 +54,11 @@ namespace ArgosSharp.Api.Controllers
         [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
         public async Task<ActionResult<JobResponse>> CreateJobAsync([FromBody] JobRequest jobRequest)
         {
-            var validationResult = await createJobValidator.ValidateAsync(jobRequest);
+            var language = GetLanguage();
+            var validationContext = new ValidationContext<JobRequest>(jobRequest);
+            validationContext.RootContextData[ApiTextCatalog.LanguageContextKey] = language;
+
+            var validationResult = await createJobValidator.ValidateAsync(validationContext);
             if (!validationResult.IsValid)
             {
                 foreach (var error in validationResult.Errors)
@@ -65,5 +71,8 @@ namespace ArgosSharp.Api.Controllers
 
             return CreatedAtAction(nameof(GetJobById), new { id = job.Id }, mapper.Map<JobResponse>(job));
         }
+
+        private string GetLanguage() =>
+            ApiTextCatalog.Normalize(Request.Headers.AcceptLanguage.ToString());
     }
 }

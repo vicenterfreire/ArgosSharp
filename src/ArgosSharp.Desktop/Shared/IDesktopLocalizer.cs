@@ -12,6 +12,8 @@ public interface IDesktopLocalizer
 
     string Get(string key, params object[] arguments);
 
+    string ResolveErrorMessage(string? message);
+
     void SetLanguage(string code);
 
     event EventHandler? LanguageChanged;
