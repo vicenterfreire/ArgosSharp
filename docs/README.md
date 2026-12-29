@@ -15,6 +15,7 @@ Ponto de entrada da documentação do projeto. O conteúdo é factual e separado
 | [diagrams/](diagrams/) | Diagramas Mermaid do estado atual/planejado. |
 | [specs/](specs/constitution.md) | Constituição e specs de features (`specs/features/<nnn>-<nome>/`). |
 | [kanban/](kanban/README.md) | Acompanhamento de épicos/histórias. |
+| [roadmap/](roadmap/README.md) | Iniciativas planejadas (checagem diária, exportação + licença). |
 | [knowledge-base/](knowledge-base/argossharp-codebase-notes.md) | Notas técnicas de apoio (podem conter observações históricas). |
 | [_archive/](./_archive/) | Materiais históricos/superseded (não são fonte de verdade). |
 

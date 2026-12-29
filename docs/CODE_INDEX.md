@@ -9,7 +9,7 @@
 - `src/ArgosSharp.Application` — casos de uso, contratos, portas (interfaces), serviços de orquestração
 - `src/ArgosSharp.Infrastructure` — EF Core (Postgres/SQLite), filesystem storage, scrapers, exporters, HTTP/parser
 - `src/ArgosSharp.Api` — host HTTP ASP.NET Core, controllers, DI de API, validators, mappings
-- `src/ArgosSharp.Desktop` — host Windows Blazor Hybrid (WPF), DI local, UI, fila durável e bootstrap local
+- `src/ArgosSharp.Desktop` — host Windows Blazor Hybrid (WPF), DI local, UI, fila durável e bootstrap local; `<AssemblyName>Argos</AssemblyName>` gera `Argos.exe` (RootNamespace mantido `ArgosSharp.Desktop`)
 - `tests/*` — testes unitários por camada (Domain/Application/Api/Infrastructure/Desktop)
 
 ## Entrypoints e composição
@@ -43,6 +43,8 @@
 - `src/ArgosSharp.Desktop/Workers/LocalJobWorker.cs` — dois `BackgroundService` consumers no mesmo processo.
 - `src/ArgosSharp.Desktop/Configuration/LocalBootstrapper.cs` — cria diretórios, `EnsureCreated()` do SQLite e marca execuções interrompidas como `Failed`.
 - `src/ArgosSharp.Desktop/Configuration/LocalAppPaths.cs` — resolve `%LocalAppData%\ArgosSharp\{data,artifacts,logs}` e valida chaves de storage relativas.
+- `src/ArgosSharp.Desktop/Health/` — dashboard web de saúde dos scrapers: `ScraperHealthModels.cs` (relatório), `ScraperHealthProbe.cs` (sondas de estrutura e busca por source), `ScraperHealthService.cs` (execução e persistência em `%LocalAppData%\ArgosSharp\health\`), `ScraperHealthRule.cs` (classificação pura `OK`/`SemNoticias`/`Atencao`/`Quebrado`), `HealthDashboardHost.cs` (host Kestrel headless --health-dashboard / --health-check-once e HTML dos cards).
+- `src/ArgosSharp.Desktop/App.xaml.cs` — despacha `--health-dashboard` e `--health-check-once` para `HealthDashboardHost` sem abrir WPF; `ConfigureDesktopCore()` registra o núcleo local sem `AddWpfBlazorWebView()`.
 
 ## Contratos / DTOs
 
@@ -91,7 +93,7 @@
 - `tests/ArgosSharp.Application.UnitTests` — use cases/serviços (ex.: `JobProcessorService`)
 - `tests/ArgosSharp.Api.UnitTests` — controllers/validators
 - `tests/ArgosSharp.Infrastructure.UnitTests` — scrapers/storage/exporters/repos (conforme projeto)
-- `tests/ArgosSharp.Desktop.UnitTests` — `LocalAppPaths` (traversal/rooted) e `LocalJobExecutionQueue` (claim e recuperação com SQLite in-memory)
+- `tests/ArgosSharp.Desktop.UnitTests` — `LocalAppPaths` (traversal/rooted), `LocalJobExecutionQueue` (claim e recuperação com SQLite in-memory), `DesktopLocalizer` e `ScraperHealthRule` (classificação e cores dos cards)
 
 ## Config / runtime local
 

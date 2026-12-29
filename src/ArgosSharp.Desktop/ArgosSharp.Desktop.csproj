@@ -8,9 +8,13 @@
     <LangVersion>latestmajor</LangVersion>
     <UseWPF>true</UseWPF>
     <RootNamespace>ArgosSharp.Desktop</RootNamespace>
-    <AssemblyName>ArgosSharp.Desktop</AssemblyName>
+    <AssemblyName>Argos</AssemblyName>
     <ApplicationIcon>Assets\argossharp.ico</ApplicationIcon>
   </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.Components.WebView.Wpf" Version="11.0.0" />
