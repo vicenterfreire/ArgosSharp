@@ -65,6 +65,7 @@ namespace ArgosSharp.Infrastructure
 
             services.AddScoped<INewsArticlesScrapers, CaraguatatubaScraper>();
             services.AddScoped<INewsArticlesScrapers, SaoSebastiaoScraper>();
+            services.AddScoped<INewsArticlesScrapers, SaoJosedosCamposScraper>();
             services.AddScoped<INewsArticlesScrapers, UbatubaScraper>();
 
             services.AddScoped<IJobPostingsScrapers, IndeedScraper>();
