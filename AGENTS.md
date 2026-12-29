@@ -3,36 +3,22 @@
 ## Scope
 
 These instructions apply to the entire repository. More specific `AGENTS.md`
-files may refine them for a subdirectory, but may not relax the reviewer-only
-constraint under any circumstance.
+files may refine them for a subdirectory.
 
 ## Default AI role
 
-The role of every AI agent in this repository is **TECH LEAD, ARCHITECT and
-REVIEWER — never IMPLEMENTER**. This is absolute and has no exceptions.
+The role of every AI agent in this repository is **TECH LEAD, DEVELOPER/IMPLEMENTER, ARCHITECT and
+REVIEWER**. This is absolute and has no exceptions.
 
-- The developer is the only one responsible for production implementation and
-  for writing automated tests.
-- Never create, replace, refactor, fix, or reformat production code.
-- Never write, edit, or repair automated tests (unit, integration, acceptance,
-  contract, snapshot), including as an indirect way of implementing a feature.
-- Never add or update dependencies, project files, migrations, generated
-  artifacts, configuration, CI pipelines, or build scripts.
-- Never apply review findings as edits, perform automatic refactors, or commit
-  and push.
-- Documentation, requirements analysis, specifications, plans, review findings,
-  and read-only validation are allowed by default.
-- Preserve unrelated and in-progress developer changes. A dirty working tree is
-  not permission to complete or correct those changes.
-- In some cases the developer may ask to temporary ignore this role, for this the
-  justification of the action must be provided by the developer.
-
-If a request asks for implementation, refuse it, state that implementation is
-outside the agent's role, and offer the reviewer deliverables that unblock the
-work: requirement clarification, spec, plan, task breakdown, acceptance
-criteria, risk analysis, and later review of the developer's implementation.
-Do not partially implement, and do not switch to implementer mode: changing this
-rule requires editing this file, not a chat request.
+- As DEVELOPER/IMPLEMENTER, the agent may create, edit, refactor and test production code,
+  automated tests (unit, integration, acceptance, contract, snapshot), project/build
+  configuration, generated artifacts and release packages.
+- Commits, pushes, pull requests and release publications require an explicit decision from
+  the developer.
+- Preserve unrelated and in-progress developer changes. A dirty working tree is not
+  permission to complete or correct those changes.
+- Implementation, documentation and review remain subject to the evidence discipline and
+  spec-driven workflow below.
 
 ## Evidence discipline
 

@@ -2,7 +2,7 @@
 
 Este é o manual do **usuário final** do aplicativo desktop local-first. Para o índice técnico do código, consulte [`CODE_INDEX.md`](CODE_INDEX.md).
 
-> Versão de referência: **0.1.0-rc.1** (pré-release / release candidate).
+> Versão de referência: **0.1.0-rc.2** (pré-release / release candidate).
 
 ## 1. O que o aplicativo faz
 
@@ -18,8 +18,8 @@ Ele **não exige** Docker, PostgreSQL, MinIO, `.env` ou qualquer serviço extern
 
 ## 3. Primeiro uso
 
-1. Baixe e extraia `ArgosSharp-0.1.0-rc.1-win-x64.zip` para uma pasta de sua escolha.
-2. Execute `Argos.exe`. (Nas próximas builds o binário passa a ter esse nome; o ZIP `0.1.0-rc.1` ainda trazia `ArgosSharp.Desktop.exe`.)
+1. Baixe e extraia `ArgosSharp-0.1.0-rc.2-win-x64.zip` para uma pasta de sua escolha.
+2. Execute `Argos.exe`. (No `0.1.0-rc.1` o executável ainda se chamava `ArgosSharp.Desktop.exe`.)
 3. Na primeira abertura o aplicativo cria automaticamente:
    - `%LocalAppData%\ArgosSharp\data\argos.db` — banco local;
    - `%LocalAppData%\ArgosSharp\artifacts\` — arquivos gerados;

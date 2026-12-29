@@ -113,11 +113,5 @@ public class SaoJosedosCamposScraperTests
             RequestedUrls.Add(url);
             return Task.FromResult(html);
         }
-
-        public Task<string> PostStringAsync(string url, object payload)
-        {
-            RequestedUrls.Add(url);
-            return Task.FromResult(html);
-        }
     }
 }

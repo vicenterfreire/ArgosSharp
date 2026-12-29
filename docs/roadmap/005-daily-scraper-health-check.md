@@ -51,10 +51,10 @@ Isso evita criar um projeto novo só para a checagem e mantém um único composi
 
 ## Implementação verificada (FATO, 2026-12-28)
 
-- `dotnet build ArgosSharp.slnx`: 0 erros. `dotnet test ArgosSharp.slnx`: **150/150 verdes** (incluindo 7 novos testes em `tests/ArgosSharp.Desktop.UnitTests/Health/`).
+- `dotnet build ArgosSharp.slnx`: 0 erros. `dotnet test ArgosSharp.slnx`: **157/157 verdes** (incluindo 7 novos testes em `tests/ArgosSharp.Desktop.UnitTests/Health/`).
 - `Argos.exe --health-check-once`: rodou contra os portais reais e gravou `%LocalAppData%\ArgosSharp\health\latest.json` + histórico. Resultado observado: `caraguatatuba` OK (4 itens), `sao_jose_dos_campos` OK (15 itens), `sao_sebastiao` Quebrado (seletor `page-content`/`article`/`notice-date` ausente no HTML atual), `ubatuba` Quebrado (seletor `blog-items`/`search-item-content` ausente no HTML atual). **Os scrapers dessas duas fontes não foram alterados** — o dashboard cumpriu o papel de detectar mudança de layout.
 - `Argos.exe --health-dashboard`: serviu HTML na porta 5088 com cards e borda lateral esquerda por status (verde `#22c55e`, azul `#3b82f6`, laranja `#f59e0b`, vermelho `#ef4444`), mais `/api/health` e `POST /api/health/run`. Binding padrão `http://0.0.0.0:5088` para acesso do celular/PC do trabalho; `ARGOS_HEALTH_TOKEN` opcional protege os endpoints.
-- Para corrigir o build que impedia a feature, `IHttpFetcher` recebeu `PostStringAsync` (já exigido por `ParaibunaScraper.cs:55`) e `HttpClientFetcher` o implementou via JSON. Tests stub atualizado.
+- O commit local `e4db483` (`ParaibunaScraper.cs`, que exigia `IHttpFetcher.PostStringAsync` e quebrava o build) ficou fora do merge na `main`; por isso não houve alteração no contrato `IHttpFetcher` nesta entrega.
 
 ## Etapas verificáveis
 
