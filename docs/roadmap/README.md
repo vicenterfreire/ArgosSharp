@@ -18,7 +18,7 @@
 - A checagem diária roda no **cron local do Windows** (notebook ligado ~99% do tempo); o agendamento é configurado pelo próprio dev no PC.
 - **DECISÃO (dev, 2026-12-28):** dashboard web com card por scraper e borda lateral esquerda colorida; azul para `Sem notícias` aprovado.
 - Agendamento de jobs do usuário em horário definido é **recurso da licença**, apoiado no Agendador de Tarefas do Windows e exigindo uma arquitetura de agendamento / `hostAgent` no código. **DECISÃO (dev, 2026-12-28):** fica **adiado** para iniciativa posterior; 006 foca em exportações extras + licença local.
-- **DECISÕES (dev, 2026-12-28) para 006:** só CSV gratuito; JSON, XLSX e SQL (script `.sql` INSERT) exigem licença Pro local/offline; `ClosedXML` autorizado para XLSX.
+- **DECISÕES (dev, 2026-12-28) para 006:** só CSV gratuito; JSON, XLSX e SQL (script `.sql` INSERT em dialeto SQLite) exigem licença Pro local/offline via re-exportação sob demanda; `ClosedXML` autorizado para XLSX; licença Ed25519 com expiração e vínculo à máquina; NDJSON/XML/YAML/Parquet planejados para depois.
 - **DECISÃO (dev, 2026-12-28):** o binário final do Desktop passa a se chamar **`Argos.exe`** (`<AssemblyName>Argos</AssemblyName>`), nome do produto. Projetos, namespaces e `%LocalAppData%\ArgosSharp\` permanecem com o nome atual por enquanto; o rename completo de solução/repositório para `Argos` fica para depois, se o dev decidir.
 
 ## Princípios que atravessam o roadmap

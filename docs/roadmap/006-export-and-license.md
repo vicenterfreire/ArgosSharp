@@ -34,8 +34,11 @@
 
 **DECISÕES (dev, 2026-12-28):**
 - *"Só CSV grátis; JSON + XLSX + SQL Pro"*.
-- `SQL` = **script `.sql` INSERT**, não banco `.sqlite`/`.db` nem `COPY` PostgreSQL.
-- **ClosedXML autorizado** para XLSX (única dependência NuGet nova).
+- `SQL` = **script `.sql` INSERT em dialeto SQLite** (facilitar transposição), não banco `.sqlite`/`.db` nem `COPY` PostgreSQL.
+- **ClosedXML autorizado** para XLSX (única dependência NuGet nova); `EXCEL` substituído por `XLSX`.
+- **Re-exportação sob demanda** por execução concluída (com gating no ponto de uso e snapshot interno dos dados tipados), em vez de fixar formato no `Job`.
+- **Licença Ed25519 offline, com expiração (renda recorrente) e vínculo à máquina**; sem login/servidor/telemetria.
+- **NDJSON, XML, YAML e Parquet planejados** para iteração futura (sem código nem dependências novas na 006).
 - Agendamento de jobs fica para mais pra frente; foco atual é exportação + licença local.
 
 **Distinção importante:** a checagem diária de saúde (005) é uma tarefa fixa do Windows, interna e não ligada à licença. O recurso Pro, quando implementado, será **o usuário agendar suas próprias execuções de jobs** em determinado horário.
@@ -90,4 +93,4 @@ Detalhamento em [`tasks.md`](../specs/features/006-extra-exports-and-local-licen
 - **Segurança da chave:** chave pública embutida impede fraude casual, não impede engenharia reversa; adequado para licença de uso próprio/simples, não para modelo corporativo com SLA.
 - **Licença do código:** não há `LICENSE` hoje (**FATO**). Decidir antes de distribuir qualquer chave paga o que é open-source e o que é licenciado.
 - **Escopo de i18n:** novos textos da UI (seletor de formato, ativação) devem seguir `pt-BR`/`en-US` conforme feature 004.
-- **DECISÃO pendente:** validade da chave (vitalícia vs anual), vínculo à máquina, algoritmo de assinatura (Ed25519 vs HMAC), política de migração SQLite para o formato do job e arquivo `LICENSE` do repositório. Opção A/B/C de agendamento fica para a iniciativa futura.
+- **DECISÃO pendente:** nº de máquinas por chave e política de troca de hardware, duração padrão da chave, emissor externo da chave e arquivo `LICENSE` do repositório (sugestão: MIT + `NOTICE`/`docs/licensing.md`, ou Elastic License 2.0). Opção A/B/C de agendamento fica para a iniciativa futura.
