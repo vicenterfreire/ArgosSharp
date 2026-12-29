@@ -18,7 +18,7 @@ Ele **não exige** Docker, PostgreSQL, MinIO, `.env` ou qualquer serviço extern
 
 ## 3. Primeiro uso
 
-1. Baixe e extraia `ArgosSharp-0.1.0-rc.2-win-x64.zip` para uma pasta de sua escolha.
+1. Baixe e extraia `Argos-0.1.0-rc.2-win-x64.zip` para uma pasta de sua escolha.
 2. Execute `Argos.exe`. (No `0.1.0-rc.1` o executável ainda se chamava `ArgosSharp.Desktop.exe`.)
 3. Na primeira abertura o aplicativo cria automaticamente:
    - `%LocalAppData%\ArgosSharp\data\argos.db` — banco local;
